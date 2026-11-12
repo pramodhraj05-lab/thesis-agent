@@ -40,8 +40,8 @@ def ask(scenario):
 if __name__ == "__main__":
     tasks = json.load(open("data/benchmark/tasks.json"))
     task = tasks[0]
-    answer = ask(task["scenario"])
     print("Asking Gemini, please wait...")
+    answer = ask(task["scenario"])
     print("Scenario:        ", task["scenario"])
     print("AI requirements: ", answer.requirements)
     print("AI articles:     ", answer.articles)
