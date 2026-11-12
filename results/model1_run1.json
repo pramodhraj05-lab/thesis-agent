@@ -1,0 +1,121 @@
+[
+  {
+    "id": "T01",
+    "ai_articles": [
+      "GDPR Art. 5",
+      "GDPR Art. 9",
+      "GDPR Art. 25",
+      "GDPR Art. 32",
+      "NIS2 Art. 21",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Implementation of Multi-Factor Authentication (MFA) for all remote login connections",
+      "Data encryption in transit using secure protocols (e.g., VPN, TLS) and encryption at rest for sensitive health data",
+      "Role-based access control (RBAC) enforcing the principle of least privilege for accessing patient records",
+      "Comprehensive audit logging and continuous monitoring of all remote sessions and record views",
+      "Endpoint security management and health checks for remote devices used to access the hospital network",
+      "Automatic session timeout controls and secure session management"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333
+  },
+  {
+    "id": "T02",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 15",
+      "AI Act Art. 73"
+    ],
+    "ai_requirements": [
+      "Implementation of secure, offline, and encrypted backups to ensure system resilience and data restoration",
+      "Establishment of real-time network monitoring, logging, and intrusion detection systems",
+      "Execution of formal incident response procedures and rapid breach notifications to authorities and affected individuals",
+      "Enforcement of multi-factor authentication, strict access control policies, and network segmentation",
+      "Regular vulnerability management, system patching, and cybersecurity assessments for critical infrastructure and medical software"
+    ],
+    "recall": 1.0,
+    "precision": 0.42857142857142855
+  },
+  {
+    "id": "T03",
+    "ai_articles": [
+      "GDPR Art. 6",
+      "GDPR Art. 9",
+      "GDPR Art. 22",
+      "GDPR Art. 25",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 9",
+      "AI Act Art. 10",
+      "AI Act Art. 11",
+      "AI Act Art. 12",
+      "AI Act Art. 13",
+      "AI Act Art. 14",
+      "AI Act Art. 15",
+      "AI Act Art. 27"
+    ],
+    "ai_requirements": [
+      "Implement human oversight mechanisms to enable medical staff to review, override, or reverse AI-generated priority flags",
+      "Conduct a Data Protection Impact Assessment (DPIA) prior to deploying the AI triage system",
+      "Perform a Fundamental Rights Impact Assessment (FRIA) for the high-risk AI deployment",
+      "Ensure high data governance, quality control, and mitigation of bias in patient health data used by the AI",
+      "Maintain automatic logging and record-keeping of AI system operation for traceability",
+      "Apply robust technical and organizational cybersecurity measures including encryption, access control, and vulnerability management",
+      "Establish procedures for cybersecurity incident reporting to relevant competent authorities",
+      "Ensure lawfulness and explicit legal grounds for processing special categories of health data"
+    ],
+    "recall": 1.0,
+    "precision": 0.125
+  },
+  {
+    "id": "T04",
+    "ai_articles": [
+      "GDPR Art. 9",
+      "GDPR Art. 25",
+      "GDPR Art. 32",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 50"
+    ],
+    "ai_requirements": [
+      "Implement strong authentication and access control mechanisms for accessing patient test results and personal profiles.",
+      "Encrypt sensitive health data both in transit across mobile networks and at rest on servers and devices.",
+      "Integrate technical and organizational data protection principles by design and by default into the mobile app infrastructure.",
+      "Maintain cybersecurity risk-management procedures including vulnerability management and supply chain security.",
+      "Establish capabilities for incident detection, response, and mandatory reporting of security breaches.",
+      "Provide clear notification and information transparency if AI-driven features or automated processing are deployed within the app."
+    ],
+    "recall": 0.5,
+    "precision": 0.16666666666666666
+  },
+  {
+    "id": "T05",
+    "ai_articles": [
+      "GDPR Art. 28",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 15",
+      "AI Act Art. 26"
+    ],
+    "ai_requirements": [
+      "Formal data processing agreement with the cloud provider",
+      "Data Protection Impact Assessment (DPIA) prior to system migration",
+      "End-to-end encryption for patient data both in transit and at rest",
+      "Robust access control mechanisms including multi-factor authentication",
+      "Supply chain risk management and security assessment of the cloud vendor",
+      "Incident management and timely breach notification protocols",
+      "Cybersecurity and resilience safeguards for system components"
+    ],
+    "recall": 1.0,
+    "precision": 0.2857142857142857
+  }
+]
