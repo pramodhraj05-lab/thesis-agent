@@ -1,0 +1,32 @@
+[
+  {
+    "id": "T01",
+    "scenario": "A hospital lets doctors log in from home to view patient records.",
+    "expected_requirements": ["Multi-factor authentication", "Encryption of data in transit", "Role-based access control"],
+    "expected_articles": ["GDPR Art. 32", "NIS2 Art. 21"]
+  },
+  {
+    "id": "T02",
+    "scenario": "A ransomware attack encrypts hospital servers and patient data is stolen.",
+    "expected_requirements": ["Notify the data protection authority within 72 hours", "Inform affected patients", "Report the incident to the national CSIRT"],
+    "expected_articles": ["GDPR Art. 33", "GDPR Art. 34", "NIS2 Art. 23"]
+  },
+  {
+    "id": "T03",
+    "scenario": "A hospital uses an AI tool to flag emergency patients for priority treatment.",
+    "expected_requirements": ["A human can review and override the AI decision", "The AI system keeps automatic logs"],
+    "expected_articles": ["AI Act Art. 14", "AI Act Art. 12"]
+  },
+  {
+    "id": "T04",
+    "scenario": "A hospital is designing a new mobile app for patients to book appointments and view test results.",
+    "expected_requirements": ["Privacy built into the design from the start", "Data protection impact assessment before launch"],
+    "expected_articles": ["GDPR Art. 25", "GDPR Art. 35"]
+  },
+  {
+    "id": "T05",
+    "scenario": "A hospital moves its patient record system to an external cloud provider.",
+    "expected_requirements": ["Written data processing contract with the provider", "Assess the security of the supplier"],
+    "expected_articles": ["GDPR Art. 28", "NIS2 Art. 21"]
+  }
+]
