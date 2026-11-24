@@ -179,5 +179,5 @@ elif page == "📊 Results":
     else:
         df = pd.DataFrame(rows)
         st.dataframe(df.style.format({"Recall": "{:.0%}", "Precision": "{:.0%}", "F1": "{:.2f}"}), hide_index=True)
-        st.bar_chart(df.set_index("Run")[["Recall", "Precision"]])
+        st.bar_chart(df.set_index("Run")[["Recall", "Precision", "F1"]], stack=False)
         st.caption("F1 combines recall and precision into one balanced score (higher is better).")
