@@ -1,4 +1,5 @@
 import json, time
+import chromadb
 from dotenv import load_dotenv
 from google import genai
 from google.genai import errors
@@ -20,22 +21,46 @@ Write each article in this exact format: "GDPR Art. <number>", "NIS2 Art. <numbe
 
 Scenario: {scenario}"""
 
-def ask(scenario):
+_laws = None
+
+def search_laws(scenario, k=5):
+    """RAG: find the k law articles closest in meaning to the scenario."""
+    global _laws
+    if _laws is None:
+        _laws = chromadb.PersistentClient(path="rag/chroma_db").get_collection("laws")
+    res = _laws.query(query_texts=[scenario], n_results=k)
+    return "\n\n---\n\n".join(res["documents"][0]), res["ids"][0]
+
+def build_prompt(scenario, use_rag=False):
+    """Step 1: build the exact text sent to Gemini. With RAG on, the law text is added."""
+    prompt = PROMPT.format(scenario=scenario)
+    found = []
+    if use_rag:
+        law_text, found = search_laws(scenario)
+        prompt += "\n\nRelevant law text:\n" + law_text
+    return prompt, found
+
+def send(prompt):
+    """Step 2: send the prompt to Gemini and get a structured answer back."""
     for attempt in range(5):
         try:
             reply = client.models.generate_content(
                 model=MODEL,
-                contents=PROMPT.format(scenario=scenario),
+                contents=prompt,
                 config={"response_mime_type": "application/json", "response_schema": Answer},
             )
             return reply.parsed
         except errors.ClientError:
             raise  # our mistake (wrong model name, bad key): stop and show it
         except Exception as e:
-            wait = 10 * (attempt + 1)
-            print(f"Attempt {attempt + 1} failed ({type(e).__name__}), retrying in {wait}s...")
+            wait = 15 * 2 ** attempt   # 15s, 30s, 60s, 120s, 240s
+            print(f"Attempt {attempt + 1} failed ({type(e).__name__}: {str(e)[:150]}), retrying in {wait}s...")
             time.sleep(wait)
     raise RuntimeError("Gemini failed 5 times in a row")
+
+def ask(scenario, use_rag=False):
+    prompt, _ = build_prompt(scenario, use_rag)
+    return send(prompt)
 
 if __name__ == "__main__":
     tasks = json.load(open("data/benchmark/tasks.json"))

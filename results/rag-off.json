@@ -1,0 +1,121 @@
+[
+  {
+    "id": "T01",
+    "ai_articles": [
+      "GDPR Art. 9",
+      "GDPR Art. 25",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "NIS2 Art. 21",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Multi-Factor Authentication (MFA) for secure remote authentication",
+      "End-to-end encryption for health data in transit across public networks",
+      "Role-Based Access Control (RBAC) ensuring least privilege access to patient records",
+      "Continuous audit logging and monitoring of remote login sessions",
+      "Data Protection Impact Assessment (DPIA) for processing sensitive health data remotely",
+      "Secure endpoint device management and patch management"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333
+  },
+  {
+    "id": "T02",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 15",
+      "AI Act Art. 73"
+    ],
+    "ai_requirements": [
+      "Implement secure offline backups and data recovery mechanisms to ensure operational resilience and rapid restoration of encrypted systems.",
+      "Deploy robust data encryption and strict access control measures to protect sensitive patient data from unauthorized access and exfiltration.",
+      "Establish comprehensive incident handling and response procedures to detect, contain, and mitigate cyber incidents.",
+      "Execute mandatory breach notification processes to inform regulatory authorities and affected data subjects without undue delay.",
+      "Ensure continuous cybersecurity risk assessment, network monitoring, and system robustness for critical healthcare IT systems."
+    ],
+    "recall": 1.0,
+    "precision": 0.42857142857142855
+  },
+  {
+    "id": "T03",
+    "ai_articles": [
+      "GDPR Art. 5",
+      "GDPR Art. 22",
+      "GDPR Art. 30",
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 35",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 9",
+      "AI Act Art. 10",
+      "AI Act Art. 11",
+      "AI Act Art. 12",
+      "AI Act Art. 14",
+      "AI Act Art. 27",
+      "AI Act Art. 73"
+    ],
+    "ai_requirements": [
+      "Human oversight of automated triage decisions",
+      "Continuous AI risk management system",
+      "Data protection and fundamental rights impact assessments",
+      "Technical and organizational cybersecurity risk management measures",
+      "Automatic logging and auditability of AI operations",
+      "Data governance, quality, and bias prevention",
+      "Incident and personal data breach reporting procedures"
+    ],
+    "recall": 1.0,
+    "precision": 0.13333333333333333
+  },
+  {
+    "id": "T04",
+    "ai_articles": [
+      "GDPR Art. 9",
+      "GDPR Art. 25",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 9",
+      "AI Act Art. 14",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Implement strong multi-factor authentication and strict access controls for accessing personal health data",
+      "Ensure end-to-end encryption for sensitive health data both in transit and at rest",
+      "Conduct a Data Protection Impact Assessment prior to app deployment",
+      "Apply cybersecurity risk-management measures and secure software development practices",
+      "Establish incident management and reporting procedures for security breaches",
+      "Ensure transparency, accuracy, and human oversight if AI features are integrated into patient scheduling or triage"
+    ],
+    "recall": 1.0,
+    "precision": 0.2222222222222222
+  },
+  {
+    "id": "T05",
+    "ai_articles": [
+      "GDPR Art. 28",
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 35",
+      "NIS2 Art. 21",
+      "NIS2 Art. 23",
+      "AI Act Art. 15",
+      "AI Act Art. 26"
+    ],
+    "ai_requirements": [
+      "Data processing agreement with the external cloud provider",
+      "Encryption of sensitive patient data at rest and in transit",
+      "Conducting a Data Protection Impact Assessment prior to cloud migration",
+      "Supply chain security and vendor risk assessment",
+      "Incident response and breach notification procedures"
+    ],
+    "recall": 1.0,
+    "precision": 0.25
+  }
+]
