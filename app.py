@@ -1,4 +1,5 @@
 import glob, hashlib, hmac, json, os
+from types import SimpleNamespace
 import pandas as pd
 import streamlit as st
 from agents.model1_baseline import build_prompt, send, search_laws
@@ -43,6 +44,16 @@ def score(ai_articles, correct_articles):
     hits = len(ai & correct)
     return hits / len(correct), (hits / len(ai) if ai else 0.0)
 
+def saved_answer(task_id, use_rag):
+    """Replay mode: the answer saved by the experiment run, if there is one."""
+    path = f"results/{'rag-on' if use_rag else 'rag-off'}.json"
+    if not os.path.exists(path):
+        return None
+    for r in json.load(open(path)):
+        if r["id"] == task_id:
+            return SimpleNamespace(requirements=r["ai_requirements"], articles=r["ai_articles"])
+    return None
+
 # ---------- Page: How it works ----------
 if page == "📖 How it works":
     st.title("📖 How the system works")
@@ -58,11 +69,13 @@ if page == "📖 How it works":
 | 1 | You type a hospital situation | |
 | 2 | *(RAG on)* The system searches the 3 laws (258 articles) for the 5 closest in meaning | **RAG** |
 | 3 | A prompt is built: instructions + your situation (+ the law text if RAG is on) | |
-| 4 | The prompt is sent to Gemini on Google Cloud | |
+| 4 | The prompt is sent to Gemini | |
 | 5 | Gemini returns requirements and articles in a fixed format | |
 | 6 | The answer is marked against the answer key: **recall** (found the right ones?) and **precision** (how many of its answers were right?) | |
 
 **The experiment:** the same questions are asked with each switch on and off, so any change in the scores is caused by the switch alone.
+
+**Replay mode:** answers from the experiment runs are saved. For benchmark questions the site can show the saved answer instantly instead of calling Gemini live.
 """)
 
 # ---------- Page: Ask the AI ----------
@@ -71,6 +84,14 @@ elif page == "🤖 Ask the AI":
     choice = st.selectbox("Pick a benchmark question, or write your own", [OWN] + list(examples))
     scenario = st.text_area("Hospital scenario", value="" if choice == OWN else examples[choice]["scenario"], height=90)
     use_rag = st.toggle("📚 RAG: let the AI read the law first", value=False)
+
+    is_benchmark = choice != OWN and scenario == examples[choice]["scenario"]
+    if is_benchmark:
+        mode = st.radio("Answer source", ["⚡ Saved answer from the experiment (instant)", "🌐 Live: ask Gemini now"], horizontal=True)
+        live = mode.startswith("🌐")
+    else:
+        live = True
+        st.caption("Your own question is always answered live by Gemini.")
 
     if st.button("Ask the AI", type="primary", disabled=not scenario.strip()):
         st.subheader("Step 1 · Build the prompt")
@@ -83,17 +104,24 @@ elif page == "🤖 Ask the AI":
             st.text(prompt[:6000])
 
         st.subheader("Step 2 · Ask Gemini")
-        with st.spinner("Waiting for Gemini..."):
-            try:
-                answer = send(prompt)
-            except Exception as e:
-                st.error(f"Gemini did not answer: {e}")
-                st.stop()
+        answer = None
+        if live:
+            with st.spinner("Waiting for Gemini..."):
+                try:
+                    answer = send(prompt)
+                    st.success("Live answer from Gemini")
+                except Exception as e:
+                    st.warning(f"Gemini did not answer live ({e}).")
+        if answer is None and is_benchmark:
+            answer = saved_answer(examples[choice]["id"], use_rag)
+            if answer:
+                st.info("⚡ Showing the answer saved during the experiment run.")
+        if answer is None:
+            st.error("No answer available: Gemini is busy and there is no saved answer for this question. Try again in a few minutes.")
+            st.stop()
 
         st.subheader("Step 3 · The answer")
-        expected = None
-        if choice != OWN and scenario == examples[choice]["scenario"]:
-            expected = examples[choice]["expected_articles"]
+        expected = examples[choice]["expected_articles"] if is_benchmark else None
         left, right = st.columns(2)
         left.markdown("**Security requirements**")
         for r in answer.requirements:
@@ -136,15 +164,20 @@ elif page == "📊 Results":
     rows = []
     for path in sorted(glob.glob("results/*.json")):
         data = json.load(open(path))
+        recall = sum(r["recall"] for r in data) / len(data)
+        precision = sum(r["precision"] for r in data) / len(data)
+        f1 = 2 * recall * precision / (recall + precision) if recall + precision else 0.0
         rows.append({
             "Run": os.path.basename(path).replace(".json", ""),
             "Questions": len(data),
-            "Recall": sum(r["recall"] for r in data) / len(data),
-            "Precision": sum(r["precision"] for r in data) / len(data),
+            "Recall": recall,
+            "Precision": precision,
+            "F1": f1,
         })
     if not rows:
         st.info("No results yet. Run an experiment first.")
     else:
         df = pd.DataFrame(rows)
-        st.dataframe(df.style.format({"Recall": "{:.0%}", "Precision": "{:.0%}"}), hide_index=True)
+        st.dataframe(df.style.format({"Recall": "{:.0%}", "Precision": "{:.0%}", "F1": "{:.2f}"}), hide_index=True)
         st.bar_chart(df.set_index("Run")[["Recall", "Precision"]])
+        st.caption("F1 combines recall and precision into one balanced score (higher is better).")
