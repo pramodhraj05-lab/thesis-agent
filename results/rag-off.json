@@ -1,0 +1,687 @@
+[
+  {
+    "id": "T01",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 8",
+      "AI Act Art. 9"
+    ],
+    "ai_requirements": [
+      "Multi-factor authentication for remote access",
+      "Secure encrypted communication (TLS/VPN) for data in transit",
+      "Access controls based on least privilege",
+      "Audit logging of access to patient records",
+      "Regular risk assessment and management",
+      "Incident detection and response procedures"
+    ],
+    "recall": 0.5,
+    "precision": 0.3333333333333333
+  },
+  {
+    "id": "T02",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 10",
+      "AI Act Art. 14",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Apply appropriate technical and organisational measures to protect personal data (e.g., encryption, access controls, backup and restoration)",
+      "Conduct regular risk assessments and security testing of IT systems",
+      "Implement incident detection, response and recovery procedures",
+      "Maintain secure, regularly tested backups to enable restoration after ransomware",
+      "Notify the supervisory authority of personal data breaches within 72\u202fhours",
+      "Inform affected data subjects of the breach without undue delay",
+      "Report significant cybersecurity incidents to the national competent authority as required by NIS2",
+      "Establish a risk management system for AI systems that includes security measures and ensure data governance with appropriate security safeguards"
+    ],
+    "recall": 0.6666666666666666,
+    "precision": 0.25
+  },
+  {
+    "id": "T03",
+    "ai_articles": [
+      "GDPR Art. 5",
+      "GDPR Art. 24",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "GDPR Art. 9",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "AI Act Art. 13",
+      "AI Act Art. 14",
+      "AI Act Art. 17",
+      "AI Act Art. 23"
+    ],
+    "ai_requirements": [
+      "Implement appropriate technical and organisational measures to ensure confidentiality, integrity and availability of personal health data",
+      "Conduct a Data Protection Impact Assessment (DPIA) for the AI system",
+      "Apply encryption and access controls for data at rest and in transit",
+      "Maintain audit logs and monitoring of AI system usage",
+      "Establish incident detection and reporting procedures",
+      "Ensure human oversight of AI decisions for emergency triage",
+      "Implement risk management and supply\u2011chain security for the AI tool"
+    ],
+    "recall": 0.5,
+    "precision": 0.07142857142857142
+  },
+  {
+    "id": "T04",
+    "ai_articles": [
+      "GDPR Art. 25",
+      "GDPR Art. 35",
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 8",
+      "NIS2 Art. 10",
+      "AI Act Art. 9"
+    ],
+    "ai_requirements": [
+      "Implement data protection by design and by default",
+      "Conduct a Data Protection Impact Assessment for health data processing",
+      "Apply appropriate technical and organisational measures to ensure confidentiality, integrity, availability and resilience (e.g., encryption, secure authentication, access controls)",
+      "Establish secure development lifecycle and regular security testing",
+      "Set up incident detection, response and reporting mechanisms",
+      "Notify supervisory authority and affected data subjects of personal data breaches",
+      "Implement risk management measures for network and information systems, including supply\u2011chain security",
+      "Maintain logging, monitoring and audit trails",
+      "Implement a risk management system for AI components addressing security of the AI system"
+    ],
+    "recall": 1.0,
+    "precision": 0.25
+  },
+  {
+    "id": "T05",
+    "ai_articles": [
+      "GDPR Art. 24",
+      "GDPR Art. 25",
+      "GDPR Art. 28",
+      "GDPR Art. 30",
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "GDPR Art. 35",
+      "NIS2 Art. 8",
+      "NIS2 Art. 9",
+      "NIS2 Art. 10",
+      "NIS2 Art. 14",
+      "AI Act Art. 9",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Conduct a Data Protection Impact Assessment (DPIA) for cloud processing.",
+      "Establish a Data Processing Agreement with the cloud provider.",
+      "Implement encryption of patient data in transit and at rest.",
+      "Apply role\u2011based access control and multi\u2011factor authentication.",
+      "Deploy technical and organisational security measures (e.g., intrusion detection, logging, vulnerability management).",
+      "Ensure incident detection, response and breach notification procedures.",
+      "Maintain data integrity, availability and backup/recovery capabilities.",
+      "Use pseudonymisation or data minimisation where feasible.",
+      "Apply security\u2011by\u2011design and security\u2011by\u2011default principles.",
+      "Keep detailed records of processing activities including security controls.",
+      "Perform supply\u2011chain and third\u2011party risk management for the cloud provider.",
+      "For any AI components, implement a risk management system and ensure robustness and cybersecurity."
+    ],
+    "recall": 0.5,
+    "precision": 0.07142857142857142
+  },
+  {
+    "id": "T06",
+    "ai_articles": [
+      "GDPR Art. 35",
+      "GDPR Art. 32",
+      "GDPR Art. 25",
+      "GDPR Art. 30",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "AI Act Art. 11",
+      "AI Act Art. 15",
+      "AI Act Art. 16",
+      "AI Act Art. 14",
+      "AI Act Art. 17"
+    ],
+    "ai_requirements": [
+      "Conduct a Data Protection Impact Assessment (DPIA) for the AI training activity",
+      "Implement appropriate technical and organisational measures (e.g., encryption, access controls, pseudonymisation) to ensure confidentiality, integrity, and availability of patient data",
+      "Apply data protection by design and by default throughout the AI system development",
+      "Maintain detailed records of processing activities and audit logs for the AI model training",
+      "Establish risk management policies and procedures for network and information systems used in AI processing",
+      "Implement incident detection and reporting mechanisms for personal data breaches",
+      "Ensure supply chain security for third\u2011party tools and services used in AI model development",
+      "Adopt data governance measures to guarantee the quality and security of training datasets",
+      "Guarantee robustness and protection against manipulation of the AI model",
+      "Log AI system operations and decisions for accountability",
+      "Provide human oversight mechanisms to monitor AI outputs",
+      "Carry out post\u2011market monitoring of the AI system for security vulnerabilities"
+    ],
+    "recall": 0.3333333333333333,
+    "precision": 0.08333333333333333
+  },
+  {
+    "id": "T07",
+    "ai_articles": [
+      "GDPR Art. 15",
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 7",
+      "AI Act Art. 14",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Verify patient identity before providing data",
+      "Provide data in a secure, encrypted format",
+      "Maintain access controls and audit logs for the data request",
+      "Ensure integrity and confidentiality of the data during transmission",
+      "Implement appropriate technical and organisational measures as per risk management"
+    ],
+    "recall": 1.0,
+    "precision": 0.16666666666666666
+  },
+  {
+    "id": "T08",
+    "ai_articles": [
+      "GDPR Art. 17"
+    ],
+    "ai_requirements": [
+      "Secure deletion of personal data",
+      "Verification of requester's identity before processing deletion",
+      "Maintain audit log of deletion actions"
+    ],
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  {
+    "id": "T09",
+    "ai_articles": [
+      "GDPR Art. 25",
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "AI Act Art. 13"
+    ],
+    "ai_requirements": [
+      "Data protection by design and by default",
+      "Appropriate technical and organisational measures to ensure confidentiality, integrity and availability of personal data",
+      "Risk assessment and risk management measures for network and information systems",
+      "Incident detection, response and reporting procedures",
+      "Security policies and procedures for the organization",
+      "Risk management system for the AI chatbot covering robustness, security and accuracy",
+      "Logging and traceability of AI system operations",
+      "Human oversight mechanisms for AI outputs"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T10",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 11",
+      "NIS2 Art. 12",
+      "NIS2 Art. 14",
+      "AI Act Art. 13",
+      "AI Act Art. 14"
+    ],
+    "ai_requirements": [
+      "Immediate patching of the vulnerability",
+      "Vulnerability management and regular security testing",
+      "Risk assessment of impact on personal health data",
+      "Activation of incident response plan",
+      "Notification to supervisory authority of potential breach",
+      "Communication to affected patients if breach occurs",
+      "Implementation of security by design and by default for the patient portal",
+      "Logging and monitoring of access"
+    ],
+    "recall": 0.5,
+    "precision": 0.125
+  },
+  {
+    "id": "T11",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 8",
+      "NIS2 Art. 14",
+      "AI Act Art. 13"
+    ],
+    "ai_requirements": [
+      "Board approval of cybersecurity risk measures",
+      "Cybersecurity training for staff"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T12",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 11"
+    ],
+    "ai_requirements": [
+      "Encryption of patient data on USB drives",
+      "Access control and authentication for removable media use",
+      "Logging and monitoring of USB device activity",
+      "Secure disposal or destruction of used USB drives",
+      "Policy prohibiting or restricting personal USB devices",
+      "Data protection by design and by default for data transfers"
+    ],
+    "recall": 0.5,
+    "precision": 0.5
+  },
+  {
+    "id": "T13",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "GDPR Art. 44",
+      "GDPR Art. 45",
+      "GDPR Art. 46",
+      "GDPR Art. 28",
+      "NIS2 Art. 8",
+      "NIS2 Art. 9",
+      "NIS2 Art. 10",
+      "NIS2 Art. 11",
+      "AI Act Art. 9",
+      "AI Act Art. 10",
+      "AI Act Art. 11"
+    ],
+    "ai_requirements": [
+      "Implement appropriate technical and organisational measures (e.g., encryption, pseudonymisation) to ensure a level of security appropriate to the risk",
+      "Conduct a Data Protection Impact Assessment for the cross\u2011border processing of patient data",
+      "Establish a data processing agreement with the analytics provider defining security obligations",
+      "Apply appropriate safeguards (e.g., Standard Contractual Clauses) for the international transfer of personal data",
+      "Apply risk\u2011management and incident\u2011handling procedures in line with NIS2 obligations",
+      "Ensure supply\u2011chain security for the third\u2011party analytics service",
+      "Implement an AI risk\u2011management system covering robustness, security and data governance for AI\u2011driven analytics"
+    ],
+    "recall": 1.0,
+    "precision": 0.15384615384615385
+  },
+  {
+    "id": "T14",
+    "ai_articles": [
+      "GDPR Art. 30"
+    ],
+    "ai_requirements": [
+      "Maintain a written record of all processing activities involving personal data"
+    ],
+    "recall": 1.0,
+    "precision": 1.0
+  },
+  {
+    "id": "T15",
+    "ai_articles": [
+      "GDPR Art. 37",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "GDPR Art. 30",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "AI Act Art. 10",
+      "AI Act Art. 11",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Appointment of a Data Protection Officer (DPO)",
+      "Implementation of appropriate technical and organizational measures to ensure a level of security appropriate to the risk",
+      "Conduct regular risk assessments and Data Protection Impact Assessments (DPIAs)",
+      "Ensure confidentiality, integrity and availability of personal health data",
+      "Establish incident detection, response and reporting procedures",
+      "Notify personal data breaches to the supervisory authority within 72 hours",
+      "Maintain records of processing activities"
+    ],
+    "recall": 1.0,
+    "precision": 0.08333333333333333
+  },
+  {
+    "id": "T16",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "NIS2 Art. 9",
+      "AI Act Art. 8",
+      "AI Act Art. 9"
+    ],
+    "ai_requirements": [
+      "Risk assessment and management for critical infrastructure",
+      "Technical and organisational measures to ensure confidentiality, integrity, availability and resilience of building management and heating systems",
+      "Incident detection, response and reporting procedures",
+      "Business continuity and disaster recovery planning",
+      "Secure network and system architecture with segmentation and access controls",
+      "Continuous monitoring, logging and audit trails",
+      "Supply\u2011chain security for third\u2011party service providers",
+      "Robustness, security and human oversight for any AI systems used in building management"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T17",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 25",
+      "GDPR Art. 35",
+      "NIS2 Art. 8",
+      "NIS2 Art. 9",
+      "NIS2 Art. 11",
+      "AI Act Art. 9",
+      "AI Act Art. 10",
+      "AI Act Art. 14",
+      "AI Act Art. 15",
+      "AI Act Art. 17"
+    ],
+    "ai_requirements": [
+      "Implement appropriate technical and organisational measures to ensure confidentiality, integrity and availability of personal health data",
+      "Conduct risk assessment and risk management for the AI system",
+      "Apply data protection by design and by default",
+      "Perform a Data Protection Impact Assessment (DPIA) for processing health data with the AI tool",
+      "Establish incident detection, response and reporting procedures",
+      "Ensure supply chain security and vendor management for the AI tool",
+      "Implement human oversight mechanisms for AI\u2011generated diagnoses",
+      "Provide transparency information about the AI system to users and patients",
+      "Maintain robustness, accuracy and cybersecurity of the AI system throughout its lifecycle",
+      "Conduct post\u2011market monitoring of AI performance and update security measures as needed"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T18",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 11",
+      "NIS2 Art. 18",
+      "AI Act Art. 16"
+    ],
+    "ai_requirements": [
+      "Incident detection and reporting",
+      "Risk management and security measures",
+      "Security of processing (confidentiality, integrity, availability)",
+      "Notification of personal data breach to supervisory authority",
+      "Post\u2011market monitoring and incident reporting for AI systems"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T19",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 25",
+      "GDPR Art. 35",
+      "NIS2 Art. 14",
+      "AI Act Art. 9",
+      "AI Act Art. 10",
+      "AI Act Art. 12"
+    ],
+    "ai_requirements": [
+      "Conduct a Data Protection Impact Assessment (DPIA)",
+      "Implement encryption for personal health data at rest and in transit",
+      "Apply strict access\u2011control and authentication mechanisms",
+      "Maintain detailed audit logs and continuous monitoring of AI system activity",
+      "Establish an incident\u2011response and breach\u2011notification procedure",
+      "Implement a risk\u2011management system for the AI system",
+      "Ensure data governance, quality and security of training/validation data sets",
+      "Provide human\u2011oversight mechanisms for AI treatment decisions",
+      "Design the system for technical robustness, accuracy and security (security\u2011by\u2011design and by\u2011default)"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T20",
+    "ai_articles": [
+      "NIS2 Art. 14",
+      "AI Act Art. 9"
+    ],
+    "ai_requirements": [
+      "Provide staff training on AI tools, covering operation, limitations, and security aspects."
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T21",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 25",
+      "GDPR Art. 5",
+      "NIS2 Art. 8",
+      "NIS2 Art. 9",
+      "NIS2 Art. 10"
+    ],
+    "ai_requirements": [
+      "Encrypt personal data in transit and at rest",
+      "Implement access controls and authentication for the registration system",
+      "Maintain confidentiality, integrity and availability of patient data",
+      "Apply privacy by design and by default in the system development",
+      "Conduct regular risk assessments and security testing",
+      "Establish incident detection and response procedures",
+      "Adopt a comprehensive security policy covering network and information systems"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T22",
+    "ai_articles": [
+      "GDPR Art. 35",
+      "GDPR Art. 32",
+      "GDPR Art. 9",
+      "NIS2 Art. 8",
+      "NIS2 Art. 9",
+      "NIS2 Art. 11",
+      "AI Act Art. 10",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Conduct a Data Protection Impact Assessment (DPIA)",
+      "Implement appropriate technical and organisational security measures (confidentiality, integrity, availability)",
+      "Apply risk\u2011management and security policies for network and information systems",
+      "Establish incident detection, handling and reporting procedures",
+      "Ensure supply\u2011chain security for AI system components",
+      "Perform conformity assessment for the high\u2011risk AI system",
+      "Implement data\u2011governance and quality controls for training data",
+      "Provide transparency to staff about emotion\u2011detection processing",
+      "Implement human\u2011oversight mechanisms for AI decisions",
+      "Guarantee robustness, accuracy and security of the AI system"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T23",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 8"
+    ],
+    "ai_requirements": [
+      "Regular encrypted backups of patient health data",
+      "Periodic testing of backup restoration procedures",
+      "Access controls and authentication for backup storage",
+      "Retention of backups for the legally required period",
+      "Verification of backup data integrity",
+      "Inclusion of backups in business continuity and incident response plans"
+    ],
+    "recall": 0.5,
+    "precision": 0.5
+  },
+  {
+    "id": "T24",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 8",
+      "NIS2 Art. 11",
+      "NIS2 Art. 14"
+    ],
+    "ai_requirements": [
+      "Encrypt patient data on laptops",
+      "Implement appropriate technical and organisational security measures",
+      "Establish breach detection and reporting procedures",
+      "Notify supervisory authority within 72 hours of breach",
+      "Communicate breach to affected data subjects",
+      "Maintain risk management and incident handling processes"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333
+  },
+  {
+    "id": "T25",
+    "ai_articles": [
+      "GDPR Art. 20",
+      "GDPR Art. 32",
+      "NIS2 Art. 5"
+    ],
+    "ai_requirements": [
+      "Provide health data in a structured, commonly used, machine\u2011readable format",
+      "Ensure confidentiality, integrity and availability of the data during transfer (e.g., encryption)",
+      "Implement appropriate technical and organisational measures proportionate to the risk of processing",
+      "Maintain incident handling and reporting procedures for any security breach"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333
+  },
+  {
+    "id": "T26",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "AI Act Art. 9",
+      "AI Act Art. 10",
+      "AI Act Art. 11",
+      "AI Act Art. 15",
+      "AI Act Art. 16"
+    ],
+    "ai_requirements": [
+      "Conduct a Data Protection Impact Assessment (DPIA) for the AI system",
+      "Implement appropriate technical and organisational security measures (confidentiality, integrity, availability) for personal data processing",
+      "Apply security by design and by default",
+      "Establish a risk management system covering cybersecurity risks",
+      "Ensure data governance (quality, security, minimisation) for training and operation data",
+      "Produce comprehensive technical documentation describing system architecture, data flows, security controls",
+      "Implement human oversight mechanisms to monitor AI decisions",
+      "Ensure robustness, accuracy, and cybersecurity of the AI system",
+      "Set up post\u2011market monitoring and incident reporting procedures",
+      "Adopt supply chain security measures for third\u2011party components",
+      "Develop and maintain incident response and reporting processes"
+    ],
+    "recall": 1.0,
+    "precision": 0.1111111111111111
+  },
+  {
+    "id": "T27",
+    "ai_articles": [
+      "GDPR Art.25",
+      "GDPR Art.32",
+      "NIS2 Art.5",
+      "NIS2 Art.6",
+      "NIS2 Art.7",
+      "AI Act Art.9",
+      "AI Act Art.15"
+    ],
+    "ai_requirements": [
+      "Risk management throughout AI system lifecycle",
+      "Data protection by design and by default",
+      "Implementation of appropriate technical and organisational security measures",
+      "Incident detection, reporting and response procedures",
+      "Supply chain and third\u2011party security controls",
+      "Robustness and cybersecurity of the AI system"
+    ],
+    "recall": 1.0,
+    "precision": 0.14285714285714285
+  },
+  {
+    "id": "T28",
+    "ai_articles": [
+      "GDPR Art 5",
+      "GDPR Art 32",
+      "GDPR Art 24",
+      "GDPR Art 25",
+      "NIS2 Art 5",
+      "NIS2 Art 6",
+      "AI Act Art 9"
+    ],
+    "ai_requirements": [
+      "Ensure AI output accuracy",
+      "Ensure AI system robustness and reliability",
+      "Implement cybersecurity measures to protect against cyberattacks",
+      "Apply risk management measures for high\u2011risk AI systems",
+      "Maintain data integrity and confidentiality",
+      "Apply data protection by design and by default"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  },
+  {
+    "id": "T29",
+    "ai_articles": [
+      "GDPR Art. 5",
+      "GDPR Art. 6",
+      "GDPR Art. 7",
+      "GDPR Art. 9",
+      "GDPR Art. 24",
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "NIS2 Art. 8",
+      "NIS2 Art. 9",
+      "AI Act Art. 11",
+      "AI Act Art. 13"
+    ],
+    "ai_requirements": [
+      "Obtain explicit consent from patients for marketing communications",
+      "Limit processing to the specific purpose of marketing and ensure data minimisation",
+      "Implement appropriate technical and organisational measures to protect confidentiality, integrity and availability of personal data",
+      "Conduct a Data Protection Impact Assessment for the marketing use of health data",
+      "Provide mechanisms for patients to withdraw consent and exercise their rights",
+      "Maintain a risk\u2011management and security policy in line with NIS2",
+      "Detect, respond to and report security incidents as required by NIS2",
+      "If AI is used for targeting, implement AI risk\u2011management and transparency measures"
+    ],
+    "recall": 1.0,
+    "precision": 0.14285714285714285
+  },
+  {
+    "id": "T30",
+    "ai_articles": [
+      "GDPR Art. 28",
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 7",
+      "NIS2 Art. 8"
+    ],
+    "ai_requirements": [
+      "Perform security due diligence and risk assessment on third\u2011party cleaning contractor before granting network access",
+      "Include contractual security obligations and ensure the contractor provides sufficient guarantees for data protection",
+      "Implement access controls and network segmentation for external users",
+      "Apply appropriate technical and organisational measures to protect personal data and ensure confidentiality, integrity, availability",
+      "Maintain ongoing monitoring and testing of third\u2011party access"
+    ],
+    "recall": 0.0,
+    "precision": 0.0
+  }
+]

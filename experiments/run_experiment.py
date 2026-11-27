@@ -1,18 +1,11 @@
 import json, os, sys
 from agents.model1_baseline import ask
+from agents.scoring import score
 
 use_rag = "--rag" in sys.argv
 rep = int(sys.argv[sys.argv.index("--rep") + 1]) if "--rep" in sys.argv else 1
 name = f"rag-{'on' if use_rag else 'off'}" + (f"_rep{rep}" if rep > 1 else "")
 path = f"results/{name}.json"
-
-def score(ai_articles, correct_articles):
-    ai = {a.strip().lower() for a in ai_articles}
-    correct = {c.strip().lower() for c in correct_articles}
-    hits = len(ai & correct)
-    recall = hits / len(correct)
-    precision = hits / len(ai) if ai else 0.0
-    return recall, precision
 
 tasks = json.load(open("data/benchmark/tasks.json"))
 results = json.load(open(path)) if os.path.exists(path) else []

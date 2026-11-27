@@ -20,12 +20,14 @@ PROMPT = """You are a security compliance assistant for a hospital.
 Read the scenario and list:
 1. the security requirements needed
 2. the EU law articles that require them, from GDPR, NIS2 and the EU AI Act.
+Only list articles whose text directly requires the security measure. Do not list articles that are only loosely related.
 Write each article in this exact format: "GDPR Art. <number>", "NIS2 Art. <number>", "AI Act Art. <number>".
 
 Scenario: {scenario}"""
 
 JSON_FORMAT = '\n\nReply with JSON only, in exactly this shape: {"requirements": ["..."], "articles": ["..."]}'
 
+MAX_CHARS = 1500   # first 1,500 characters of each retrieved article
 _laws = None
 
 def search_laws(scenario, k=5):
@@ -34,7 +36,8 @@ def search_laws(scenario, k=5):
     if _laws is None:
         _laws = chromadb.PersistentClient(path="rag/chroma_db").get_collection("laws")
     res = _laws.query(query_texts=[scenario], n_results=k)
-    return "\n\n---\n\n".join(res["documents"][0]), res["ids"][0]
+    docs = [d[:MAX_CHARS] for d in res["documents"][0]]   # keep each article short enough for the model's size limit
+    return "\n\n---\n\n".join(docs), res["ids"][0]
 
 def build_prompt(scenario, use_rag=False):
     """Step 1: build the exact text sent to the model. With RAG on, the law text is added."""
