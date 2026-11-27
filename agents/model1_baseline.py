@@ -1,13 +1,16 @@
-import json, time
+import json, os, time
 import chromadb
+import openai
 from dotenv import load_dotenv
-from google import genai
-from google.genai import errors
 from pydantic import BaseModel
 
 load_dotenv()
-client = genai.Client(http_options={"timeout": 120_000})  # 2-minute limit (in milliseconds)
-MODEL = "gemini-3.5-flash"
+client = openai.OpenAI(
+    api_key=os.environ.get("GROQ_API_KEY"),
+    base_url="https://api.groq.com/openai/v1",
+    timeout=120,  # 2-minute limit per request
+)
+MODEL = "openai/gpt-oss-120b"
 
 class Answer(BaseModel):
     requirements: list[str]
@@ -21,6 +24,8 @@ Write each article in this exact format: "GDPR Art. <number>", "NIS2 Art. <numbe
 
 Scenario: {scenario}"""
 
+JSON_FORMAT = '\n\nReply with JSON only, in exactly this shape: {"requirements": ["..."], "articles": ["..."]}'
+
 _laws = None
 
 def search_laws(scenario, k=5):
@@ -32,31 +37,32 @@ def search_laws(scenario, k=5):
     return "\n\n---\n\n".join(res["documents"][0]), res["ids"][0]
 
 def build_prompt(scenario, use_rag=False):
-    """Step 1: build the exact text sent to Gemini. With RAG on, the law text is added."""
+    """Step 1: build the exact text sent to the model. With RAG on, the law text is added."""
     prompt = PROMPT.format(scenario=scenario)
     found = []
     if use_rag:
         law_text, found = search_laws(scenario)
         prompt += "\n\nRelevant law text:\n" + law_text
-    return prompt, found
+    return prompt + JSON_FORMAT, found
 
 def send(prompt):
-    """Step 2: send the prompt to Gemini and get a structured answer back."""
+    """Step 2: send the prompt to the model (Groq) and get a structured answer back."""
     for attempt in range(5):
         try:
-            reply = client.models.generate_content(
+            reply = client.chat.completions.create(
                 model=MODEL,
-                contents=prompt,
-                config={"response_mime_type": "application/json", "response_schema": Answer},
+                messages=[{"role": "user", "content": prompt}],
+                response_format={"type": "json_object"},
+                temperature=0,
             )
-            return reply.parsed
-        except errors.ClientError:
-            raise  # our mistake (wrong model name, bad key): stop and show it
+            return Answer.model_validate_json(reply.choices[0].message.content)
+        except (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError):
+            raise  # our mistake (bad key, wrong model name): stop and show it
         except Exception as e:
             wait = 15 * 2 ** attempt   # 15s, 30s, 60s, 120s, 240s
             print(f"Attempt {attempt + 1} failed ({type(e).__name__}: {str(e)[:150]}), retrying in {wait}s...")
             time.sleep(wait)
-    raise RuntimeError("Gemini failed 5 times in a row")
+    raise RuntimeError("Model failed 5 times in a row")
 
 def ask(scenario, use_rag=False):
     prompt, _ = build_prompt(scenario, use_rag)
@@ -65,7 +71,7 @@ def ask(scenario, use_rag=False):
 if __name__ == "__main__":
     tasks = json.load(open("data/benchmark/tasks.json"))
     task = tasks[0]
-    print("Asking Gemini, please wait...")
+    print(f"Asking {MODEL}, please wait...")
     answer = ask(task["scenario"])
     print("Scenario:        ", task["scenario"])
     print("AI requirements: ", answer.requirements)

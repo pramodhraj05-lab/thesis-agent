@@ -2,31 +2,448 @@
   {
     "id": "T01",
     "scenario": "A hospital lets doctors log in from home to view patient records.",
-    "expected_requirements": ["Multi-factor authentication", "Encryption of data in transit", "Role-based access control"],
-    "expected_articles": ["GDPR Art. 32", "NIS2 Art. 21"]
+    "expected_requirements": [
+      "Multi-factor authentication",
+      "Encryption of data in transit",
+      "Role-based access control"
+    ],
+    "expected_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 21"
+    ],
+    "reasons": {
+      "GDPR Art. 32": "Requires appropriate security of processing, including encryption and access control.",
+      "NIS2 Art. 21": "Requires cybersecurity risk-management measures, including multi-factor authentication and access control."
+    }
   },
   {
     "id": "T02",
     "scenario": "A ransomware attack encrypts hospital servers and patient data is stolen.",
-    "expected_requirements": ["Notify the data protection authority within 72 hours", "Inform affected patients", "Report the incident to the national CSIRT"],
-    "expected_articles": ["GDPR Art. 33", "GDPR Art. 34", "NIS2 Art. 23"]
+    "expected_requirements": [
+      "Notify the data protection authority within 72 hours",
+      "Inform affected patients",
+      "Report the incident to the national CSIRT"
+    ],
+    "expected_articles": [
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "NIS2 Art. 23"
+    ],
+    "reasons": {
+      "GDPR Art. 33": "Requires notifying the supervisory authority of a personal data breach within 72 hours.",
+      "GDPR Art. 34": "Requires informing data subjects when a breach is likely to result in a high risk to them.",
+      "NIS2 Art. 23": "Requires reporting significant incidents to the CSIRT or competent authority (early warning within 24 hours)."
+    }
   },
   {
     "id": "T03",
     "scenario": "A hospital uses an AI tool to flag emergency patients for priority treatment.",
-    "expected_requirements": ["A human can review and override the AI decision", "The AI system keeps automatic logs"],
-    "expected_articles": ["AI Act Art. 14", "AI Act Art. 12"]
+    "expected_requirements": [
+      "A human can review and override the AI decision",
+      "The AI system keeps automatic logs"
+    ],
+    "expected_articles": [
+      "AI Act Art. 14",
+      "AI Act Art. 12"
+    ],
+    "reasons": {
+      "AI Act Art. 14": "Requires human oversight of high-risk AI systems, including the ability to override.",
+      "AI Act Art. 12": "Requires high-risk AI systems to automatically record events (logs)."
+    }
   },
   {
     "id": "T04",
     "scenario": "A hospital is designing a new mobile app for patients to book appointments and view test results.",
-    "expected_requirements": ["Privacy built into the design from the start", "Data protection impact assessment before launch"],
-    "expected_articles": ["GDPR Art. 25", "GDPR Art. 35"]
+    "expected_requirements": [
+      "Privacy built into the design from the start",
+      "Data protection impact assessment before launch"
+    ],
+    "expected_articles": [
+      "GDPR Art. 25",
+      "GDPR Art. 35"
+    ],
+    "reasons": {
+      "GDPR Art. 25": "Requires data protection by design and by default.",
+      "GDPR Art. 35": "Requires a data protection impact assessment for high-risk processing such as health data."
+    }
   },
   {
     "id": "T05",
     "scenario": "A hospital moves its patient record system to an external cloud provider.",
-    "expected_requirements": ["Written data processing contract with the provider", "Assess the security of the supplier"],
-    "expected_articles": ["GDPR Art. 28", "NIS2 Art. 21"]
+    "expected_requirements": [
+      "Written data processing contract with the provider",
+      "Assess the security of the supplier"
+    ],
+    "expected_articles": [
+      "GDPR Art. 28",
+      "NIS2 Art. 21"
+    ],
+    "reasons": {
+      "GDPR Art. 28": "Requires a binding contract with any processor handling personal data on the controller's behalf.",
+      "NIS2 Art. 21": "Requires supply chain security, including the security of direct suppliers and service providers."
+    }
+  },
+  {
+    "id": "T06",
+    "scenario": "A hospital wants to use its patient records to train its own AI model that predicts readmission risk.",
+    "expected_requirements": [
+      "Valid legal basis for processing health data",
+      "Data protection impact assessment",
+      "Quality and governance of the training data"
+    ],
+    "expected_articles": [
+      "GDPR Art. 9",
+      "GDPR Art. 35",
+      "AI Act Art. 10"
+    ],
+    "reasons": {
+      "GDPR Art. 9": "Processing health data is prohibited unless a specific condition applies.",
+      "GDPR Art. 35": "Requires a DPIA for large-scale processing of health data using new technologies.",
+      "AI Act Art. 10": "Requires data governance and quality criteria for training data of high-risk AI systems."
+    }
+  },
+  {
+    "id": "T07",
+    "scenario": "A patient asks the hospital for a copy of all the personal data it holds about them.",
+    "expected_requirements": [
+      "Provide a copy of the personal data on request"
+    ],
+    "expected_articles": [
+      "GDPR Art. 15"
+    ],
+    "reasons": {
+      "GDPR Art. 15": "Gives the data subject the right of access to their personal data."
+    }
+  },
+  {
+    "id": "T08",
+    "scenario": "A former patient asks the hospital to delete their personal records.",
+    "expected_requirements": [
+      "Assess and act on the erasure request"
+    ],
+    "expected_articles": [
+      "GDPR Art. 17"
+    ],
+    "reasons": {
+      "GDPR Art. 17": "Gives the data subject the right to erasure in defined circumstances."
+    }
+  },
+  {
+    "id": "T09",
+    "scenario": "A hospital adds an AI chatbot to its website to answer questions from patients.",
+    "expected_requirements": [
+      "Tell users they are interacting with an AI system",
+      "Inform patients how their data will be used"
+    ],
+    "expected_articles": [
+      "AI Act Art. 50",
+      "GDPR Art. 13"
+    ],
+    "reasons": {
+      "AI Act Art. 50": "Requires that people are informed they are interacting with an AI system.",
+      "GDPR Art. 13": "Requires information to be given to data subjects when their personal data is collected."
+    }
+  },
+  {
+    "id": "T10",
+    "scenario": "The hospital IT team discovers a critical security vulnerability in the patient portal software.",
+    "expected_requirements": [
+      "Vulnerability handling and patching process",
+      "Keep personal data secure"
+    ],
+    "expected_articles": [
+      "NIS2 Art. 21",
+      "GDPR Art. 32"
+    ],
+    "reasons": {
+      "NIS2 Art. 21": "Requires vulnerability handling and disclosure as part of cybersecurity risk management.",
+      "GDPR Art. 32": "Requires appropriate technical measures to ensure the security of personal data."
+    }
+  },
+  {
+    "id": "T11",
+    "scenario": "The hospital board must approve the cybersecurity risk measures and receive cybersecurity training.",
+    "expected_requirements": [
+      "Management body approves and oversees cybersecurity measures",
+      "Management members follow cybersecurity training"
+    ],
+    "expected_articles": [
+      "NIS2 Art. 20"
+    ],
+    "reasons": {
+      "NIS2 Art. 20": "Requires management bodies to approve and oversee cybersecurity measures and to follow training."
+    }
+  },
+  {
+    "id": "T12",
+    "scenario": "Hospital staff use personal USB drives to move patient files between computers.",
+    "expected_requirements": [
+      "Control removable media",
+      "Encrypt patient data",
+      "Restrict access to patient files"
+    ],
+    "expected_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 21"
+    ],
+    "reasons": {
+      "GDPR Art. 32": "Requires appropriate security of processing for personal data.",
+      "NIS2 Art. 21": "Requires cybersecurity risk-management measures, including basic cyber hygiene and access control."
+    }
+  },
+  {
+    "id": "T13",
+    "scenario": "A hospital sends patient data to an analytics company based in the United States.",
+    "expected_requirements": [
+      "Ensure a lawful basis for transfer outside the EU",
+      "Use appropriate safeguards such as standard contractual clauses"
+    ],
+    "expected_articles": [
+      "GDPR Art. 44",
+      "GDPR Art. 46"
+    ],
+    "reasons": {
+      "GDPR Art. 44": "Sets the general principle for transfers of personal data to third countries.",
+      "GDPR Art. 46": "Allows transfers subject to appropriate safeguards such as standard contractual clauses."
+    }
+  },
+  {
+    "id": "T14",
+    "scenario": "The hospital must keep a written record of all the ways it processes personal data.",
+    "expected_requirements": [
+      "Maintain a record of processing activities"
+    ],
+    "expected_articles": [
+      "GDPR Art. 30"
+    ],
+    "reasons": {
+      "GDPR Art. 30": "Requires controllers to maintain records of processing activities."
+    }
+  },
+  {
+    "id": "T15",
+    "scenario": "A hospital processes health data on a large scale and needs someone responsible for data protection.",
+    "expected_requirements": [
+      "Appoint a data protection officer"
+    ],
+    "expected_articles": [
+      "GDPR Art. 37"
+    ],
+    "reasons": {
+      "GDPR Art. 37": "Requires a data protection officer when core activities involve large-scale processing of health data."
+    }
+  },
+  {
+    "id": "T16",
+    "scenario": "A cyberattack shuts down the hospital's building management and heating systems for a full day.",
+    "expected_requirements": [
+      "Report the significant incident to the CSIRT",
+      "Business continuity and recovery measures"
+    ],
+    "expected_articles": [
+      "NIS2 Art. 23",
+      "NIS2 Art. 21"
+    ],
+    "reasons": {
+      "NIS2 Art. 23": "Requires reporting significant incidents to the CSIRT or competent authority.",
+      "NIS2 Art. 21": "Requires business continuity, backup management and incident handling measures."
+    }
+  },
+  {
+    "id": "T17",
+    "scenario": "A hospital buys an AI tool from a vendor to read X-rays and must use it as the vendor instructs and monitor how it performs.",
+    "expected_requirements": [
+      "Use the system according to the instructions for use",
+      "Assign human oversight",
+      "Monitor operation and keep logs"
+    ],
+    "expected_articles": [
+      "AI Act Art. 26"
+    ],
+    "reasons": {
+      "AI Act Art. 26": "Sets obligations for deployers of high-risk AI systems, including following instructions, human oversight, monitoring and keeping logs."
+    }
+  },
+  {
+    "id": "T18",
+    "scenario": "A hospital AI system makes a serious error that harms a patient, and the AI vendor must report it.",
+    "expected_requirements": [
+      "Report the serious incident to the market surveillance authority"
+    ],
+    "expected_articles": [
+      "AI Act Art. 73"
+    ],
+    "reasons": {
+      "AI Act Art. 73": "Requires providers of high-risk AI systems to report serious incidents."
+    }
+  },
+  {
+    "id": "T19",
+    "scenario": "A hospital wants an AI system to decide automatically, with no human involved, whether patients receive a treatment.",
+    "expected_requirements": [
+      "Do not rely solely on automated decisions with significant effects",
+      "Ensure meaningful human oversight"
+    ],
+    "expected_articles": [
+      "GDPR Art. 22",
+      "AI Act Art. 14"
+    ],
+    "reasons": {
+      "GDPR Art. 22": "Gives individuals the right not to be subject to decisions based solely on automated processing.",
+      "AI Act Art. 14": "Requires human oversight of high-risk AI systems."
+    }
+  },
+  {
+    "id": "T20",
+    "scenario": "The hospital trains its staff on how its AI tools work and what their limitations are.",
+    "expected_requirements": [
+      "Ensure a sufficient level of AI literacy among staff"
+    ],
+    "expected_articles": [
+      "AI Act Art. 4"
+    ],
+    "reasons": {
+      "AI Act Art. 4": "Requires providers and deployers to ensure a sufficient level of AI literacy of their staff."
+    }
+  },
+  {
+    "id": "T21",
+    "scenario": "The hospital collects patient details through a new online registration form.",
+    "expected_requirements": [
+      "Tell patients how their data will be used at the point of collection"
+    ],
+    "expected_articles": [
+      "GDPR Art. 13"
+    ],
+    "reasons": {
+      "GDPR Art. 13": "Requires information to be provided when personal data is collected from the data subject."
+    }
+  },
+  {
+    "id": "T22",
+    "scenario": "A hospital wants to use an AI system that detects the emotions of its staff while they work.",
+    "expected_requirements": [
+      "Do not deploy emotion recognition in the workplace"
+    ],
+    "expected_articles": [
+      "AI Act Art. 5"
+    ],
+    "reasons": {
+      "AI Act Art. 5": "Prohibits AI systems that infer the emotions of people in the workplace, except for medical or safety reasons."
+    }
+  },
+  {
+    "id": "T23",
+    "scenario": "The hospital sets up backups so patient services can continue after a cyberattack.",
+    "expected_requirements": [
+      "Backup management and disaster recovery",
+      "Ability to restore access to personal data"
+    ],
+    "expected_articles": [
+      "NIS2 Art. 21",
+      "GDPR Art. 32"
+    ],
+    "reasons": {
+      "NIS2 Art. 21": "Requires business continuity measures such as backup management and disaster recovery.",
+      "GDPR Art. 32": "Requires the ability to restore availability of and access to personal data in a timely manner."
+    }
+  },
+  {
+    "id": "T24",
+    "scenario": "A hospital employee loses an unencrypted laptop containing patient records.",
+    "expected_requirements": [
+      "Notify the data protection authority within 72 hours",
+      "Inform the affected patients"
+    ],
+    "expected_articles": [
+      "GDPR Art. 33",
+      "GDPR Art. 34"
+    ],
+    "reasons": {
+      "GDPR Art. 33": "Requires notifying the supervisory authority of a personal data breach within 72 hours.",
+      "GDPR Art. 34": "Requires informing data subjects when a breach is likely to result in a high risk to them."
+    }
+  },
+  {
+    "id": "T25",
+    "scenario": "A patient wants to move their health records to another healthcare provider in a machine-readable format.",
+    "expected_requirements": [
+      "Provide the data in a structured, machine-readable format"
+    ],
+    "expected_articles": [
+      "GDPR Art. 20"
+    ],
+    "reasons": {
+      "GDPR Art. 20": "Gives the data subject the right to data portability."
+    }
+  },
+  {
+    "id": "T26",
+    "scenario": "A hospital is developing its own high-risk AI diagnostic system and must document how the system works.",
+    "expected_requirements": [
+      "Prepare technical documentation before the system is used"
+    ],
+    "expected_articles": [
+      "AI Act Art. 11"
+    ],
+    "reasons": {
+      "AI Act Art. 11": "Requires technical documentation for high-risk AI systems."
+    }
+  },
+  {
+    "id": "T27",
+    "scenario": "A hospital developing a high-risk AI system must manage its risks throughout the system's lifecycle.",
+    "expected_requirements": [
+      "Establish a continuous risk management system"
+    ],
+    "expected_articles": [
+      "AI Act Art. 9"
+    ],
+    "reasons": {
+      "AI Act Art. 9": "Requires a risk management system for high-risk AI systems across their lifecycle."
+    }
+  },
+  {
+    "id": "T28",
+    "scenario": "The developer of a hospital AI system must make sure it is accurate, robust and protected against cyberattacks.",
+    "expected_requirements": [
+      "Ensure accuracy, robustness and cybersecurity of the AI system"
+    ],
+    "expected_articles": [
+      "AI Act Art. 15"
+    ],
+    "reasons": {
+      "AI Act Art. 15": "Requires high-risk AI systems to achieve appropriate accuracy, robustness and cybersecurity."
+    }
+  },
+  {
+    "id": "T29",
+    "scenario": "A hospital wants to use patient contact details collected for treatment to send marketing emails.",
+    "expected_requirements": [
+      "Respect purpose limitation",
+      "Have a lawful basis for the new purpose"
+    ],
+    "expected_articles": [
+      "GDPR Art. 5",
+      "GDPR Art. 6"
+    ],
+    "reasons": {
+      "GDPR Art. 5": "Sets the purpose limitation principle for personal data.",
+      "GDPR Art. 6": "Requires a lawful basis for each processing purpose."
+    }
+  },
+  {
+    "id": "T30",
+    "scenario": "A hospital gives a cleaning contractor access to its internal network without checking the contractor's security.",
+    "expected_requirements": [
+      "Assess and manage supply chain security",
+      "Control third-party network access"
+    ],
+    "expected_articles": [
+      "NIS2 Art. 21"
+    ],
+    "reasons": {
+      "NIS2 Art. 21": "Requires supply chain security and access control as cybersecurity risk-management measures."
+    }
   }
 ]

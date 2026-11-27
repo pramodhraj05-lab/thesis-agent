@@ -5,9 +5,10 @@
       "GDPR Art. 32"
     ],
     "ai_requirements": [
-      "Implement appropriate technical and organisational measures, such as encryption and secure remote access controls, to safeguard patient records against unauthorized access or disclosure.",
-      "Ensure the ongoing confidentiality, integrity, availability, and resilience of remote access systems and processing services.",
-      "Ensure that any natural person acting under the authority of the controller who has access to personal data only processes it under authorization and instructions."
+      "Encryption of patient data during remote transmission and access",
+      "Implementation of technical and organizational measures to ensure ongoing confidentiality, integrity, availability, and resilience of the system",
+      "Ensuring access controls so that doctors process patient data only as authorized by the hospital controller",
+      "Regular testing, assessing, and evaluating the effectiveness of security measures for remote access"
     ],
     "recall": 0.5,
     "precision": 1.0
@@ -16,63 +17,13 @@
     "id": "T02",
     "ai_articles": [
       "GDPR Art. 32",
-      "GDPR Art. 34",
-      "NIS2 Art. 6"
+      "GDPR Art. 34"
     ],
     "ai_requirements": [
-      "Implementation of appropriate technical and organizational measures such as encryption, ongoing confidentiality, integrity, availability, and resilience of processing systems.",
-      "Ability to restore the availability and access to personal data in a timely manner in the event of a physical or technical incident.",
-      "Regular testing, assessing, and evaluating the effectiveness of technical and organizational security measures.",
-      "Communication of a personal data breach to the affected data subjects without undue delay when the breach is likely to result in a high risk to their rights and freedoms.",
-      "Maintenance of cybersecurity and incident handling procedures for network and information systems to preserve system availability, integrity, and confidentiality."
+      "Implement appropriate technical and organizational measures to ensure data confidentiality, integrity, availability, and the ability to restore access to personal data in a timely manner following an incident.",
+      "Communicate high-risk personal data breaches to affected data subjects without undue delay."
     ],
     "recall": 0.3333333333333333,
-    "precision": 0.3333333333333333
-  },
-  {
-    "id": "T03",
-    "ai_articles": [
-      "AI Act Art. 12",
-      "AI Act Art. 14",
-      "AI Act Art. 73"
-    ],
-    "ai_requirements": [
-      "Implement effective human oversight measures enabling medical personnel to understand system limitations, monitor operation, prevent automation bias, and override or stop the AI triage tool when necessary.",
-      "Ensure automatic logging and record-keeping (events logging) over the system's lifetime to guarantee traceability and enable post-market monitoring and risk identification.",
-      "Establish mandatory reporting processes to notify competent market surveillance authorities immediately in the event of serious incidents linked to the AI system."
-    ],
-    "recall": 1.0,
-    "precision": 0.6666666666666666
-  },
-  {
-    "id": "T04",
-    "ai_articles": [
-      "GDPR Art. 25",
-      "GDPR Art. 32"
-    ],
-    "ai_requirements": [
-      "Implement data protection by design and by default to ensure only personal data necessary for appointment booking and test result viewing is collected and processed.",
-      "Implement technical and organizational measures such as encryption and pseudonymisation to ensure confidentiality, integrity, availability, and resilience of patient health data within the mobile app.",
-      "Establish a process for regularly testing, assessing, and evaluating the security measures implemented in the app."
-    ],
-    "recall": 0.5,
     "precision": 0.5
-  },
-  {
-    "id": "T05",
-    "ai_articles": [
-      "GDPR Art. 28",
-      "GDPR Art. 30",
-      "GDPR Art. 44",
-      "GDPR Art. 45"
-    ],
-    "ai_requirements": [
-      "Execute a binding contract or data processing agreement with the cloud processor detailing processing instructions, confidentiality, security measures, sub-processor restrictions, and audit rights.",
-      "Engage only cloud processors that provide sufficient guarantees to implement appropriate technical and organizational security measures.",
-      "Maintain documented records of processing activities, including processing purposes, data categories, recipients, technical and organizational security measures, and data transfer details.",
-      "Ensure that any transfer of patient records to a third country or international organization complies with general data transfer principles and relies on valid mechanisms such as an adequacy decision."
-    ],
-    "recall": 0.5,
-    "precision": 0.25
   }
 ]
