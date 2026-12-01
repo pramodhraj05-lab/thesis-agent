@@ -48,24 +48,29 @@ def build_prompt(scenario, use_rag=False):
         prompt += "\n\nRelevant law text:\n" + law_text
     return prompt + JSON_FORMAT, found
 
-def send(prompt):
-    """Step 2: send the prompt to the model (Groq) and get a structured answer back."""
-    for attempt in range(5):
+def send(prompt, schema=Answer, model=MODEL, tries=5, **extra):
+    """Step 2: send the prompt to the model (Groq) and get a structured answer back.
+    schema = the shape the reply must have (Answer for the experiment).
+    The experiment always uses the defaults; the website may pass another model."""
+    for attempt in range(tries):
         try:
             reply = client.chat.completions.create(
-                model=MODEL,
+                model=model,
                 messages=[{"role": "user", "content": prompt}],
                 response_format={"type": "json_object"},
                 temperature=0,
+                **extra,
             )
-            return Answer.model_validate_json(reply.choices[0].message.content)
+            return schema.model_validate_json(reply.choices[0].message.content)
         except (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError):
             raise  # our mistake (bad key, wrong model name): stop and show it
         except Exception as e:
+            if attempt + 1 == tries:
+                raise   # out of tries: pass the real error on
             wait = 15 * 2 ** attempt   # 15s, 30s, 60s, 120s, 240s
             print(f"Attempt {attempt + 1} failed ({type(e).__name__}: {str(e)[:150]}), retrying in {wait}s...")
             time.sleep(wait)
-    raise RuntimeError("Model failed 5 times in a row")
+    raise RuntimeError("unreachable")
 
 def ask(scenario, use_rag=False):
     prompt, _ = build_prompt(scenario, use_rag)

@@ -1,0 +1,1040 @@
+[
+  {
+    "id": "T01",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 32"
+    ],
+    "ai_requirements": [
+      "Encryption of personal data (pseudonymisation and encryption)",
+      "Ensuring ongoing confidentiality, integrity, availability and resilience of processing systems",
+      "Ability to restore availability and access to personal data promptly after incidents",
+      "Regular testing, assessment and evaluation of technical and organisational security measures"
+    ],
+    "recall": 0.5,
+    "precision": 1.0,
+    "f1": 0.6666666666666666,
+    "seconds": 20.74,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1355,
+    "tokens_out": 474,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 86', 'AI Act Art. 19', 'AI Act Art. 12', 'GDPR Art. 32', 'GDPR Art. 4']"
+    ]
+  },
+  {
+    "id": "T02",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 34"
+    ],
+    "ai_requirements": [
+      "Encryption of personal data at rest and in transit",
+      "Ensure ongoing confidentiality, integrity, availability and resilience of processing systems",
+      "Ability to restore availability and access to personal data promptly after an incident",
+      "Regular testing, assessment and evaluation of technical and organisational security measures",
+      "Communication of a personal data breach to data subjects when a high risk to their rights and freedoms is likely"
+    ],
+    "recall": 0.3333333333333333,
+    "precision": 0.5,
+    "f1": 0.4,
+    "seconds": 1.65,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1791,
+    "tokens_out": 416,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 34', 'GDPR Art. 32', 'NIS2 Art. 6', 'GDPR Art. 45', 'AI Act Art. 79']"
+    ]
+  },
+  {
+    "id": "T03",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 14",
+      "AI Act Art. 73",
+      "AI Act Art. 12",
+      "GDPR Art. 32",
+      "NIS2 Art. 11",
+      "NIS2 Art. 12",
+      "NIS2 Art. 13"
+    ],
+    "ai_requirements": [
+      "Implement human oversight mechanisms for the AI system",
+      "Report serious incidents involving the AI system to authorities promptly",
+      "Maintain logs of AI system events for traceability and monitoring",
+      "Apply appropriate technical and organisational measures to protect personal data processed by the AI tool",
+      "Establish risk management measures for network and information system security",
+      "Implement incident handling procedures to detect and mitigate security incidents",
+      "Report significant security incidents to the competent authority within the mandated timeframe"
+    ],
+    "recall": 1.0,
+    "precision": 0.2857142857142857,
+    "f1": 0.4444444444444445,
+    "seconds": 2.55,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1687,
+    "tokens_out": 1060,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 14', 'AI Act Art. 73', 'AI Act Art. 7', 'AI Act Art. 90', 'AI Act Art. 12']"
+    ]
+  },
+  {
+    "id": "T04",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 25",
+      "GDPR Art. 32"
+    ],
+    "ai_requirements": [
+      "Implement data protection by design and by default",
+      "Apply pseudonymisation and encryption to personal data",
+      "Ensure confidentiality, integrity, availability and resilience of processing systems",
+      "Provide ability to restore data availability after incidents",
+      "Conduct regular testing, assessment and evaluation of security measures"
+    ],
+    "recall": 0.5,
+    "precision": 0.5,
+    "f1": 0.5,
+    "seconds": 1.32,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1498,
+    "tokens_out": 505,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 25', 'GDPR Art. 4', 'GDPR Art. 86', 'AI Act Art. 61', 'GDPR Art. 32']"
+    ]
+  },
+  {
+    "id": "T05",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 44",
+      "GDPR Art. 30",
+      "GDPR Art. 28",
+      "GDPR Art. 45"
+    ],
+    "ai_requirements": [
+      "Ensure appropriate safeguards for international data transfers to the cloud provider",
+      "Maintain a record of processing activities including a description of technical and organisational security measures",
+      "Select a processor that provides sufficient guarantees of appropriate technical and organisational measures and formalise these in a binding contract",
+      "Verify that the destination country has an EU adequacy decision or implement suitable safeguards"
+    ],
+    "recall": 0.5,
+    "precision": 0.25,
+    "f1": 0.3333333333333333,
+    "seconds": 1.54,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1589,
+    "tokens_out": 622,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 44', 'GDPR Art. 30', 'GDPR Art. 28', 'AI Act Art. 49', 'GDPR Art. 45']"
+    ]
+  },
+  {
+    "id": "T06",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 10",
+      "AI Act Art. 12",
+      "AI Act Art. 49",
+      "AI Act Art. 9",
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7"
+    ],
+    "ai_requirements": [
+      "Data governance and management practices for training data, including bias assessment and mitigation",
+      "Record\u2011keeping/logging of system events, usage, input data, and personnel involved",
+      "Registration of the high\u2011risk AI system in the EU database",
+      "Establishment and maintenance of a risk management system throughout the AI lifecycle",
+      "Implementation of appropriate technical and organisational measures to ensure confidentiality, integrity and availability of personal data",
+      "Risk management measures and incident handling for network and information systems",
+      "Adoption of security policies and procedures for network and information systems",
+      "Incident reporting to competent authorities"
+    ],
+    "recall": 0.3333333333333333,
+    "precision": 0.125,
+    "f1": 0.18181818181818182,
+    "seconds": 2.6,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1717,
+    "tokens_out": 1062,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 10', 'AI Act Art. 12', 'AI Act Art. 49', 'AI Act Art. 9', 'AI Act Art. 92']"
+    ]
+  },
+  {
+    "id": "T07",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 34"
+    ],
+    "ai_requirements": [
+      "Implement appropriate technical and organisational protection measures (e.g., encryption) for personal data when fulfilling access requests"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 1.18,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1611,
+    "tokens_out": 373,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 15', 'GDPR Art. 14', 'GDPR Art. 86', 'GDPR Art. 34', 'GDPR Art. 13']"
+    ]
+  },
+  {
+    "id": "T08",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 17",
+      "GDPR Art. 19",
+      "GDPR Art. 30"
+    ],
+    "ai_requirements": [
+      "Ability to erase personal data promptly upon request",
+      "Notify all recipients of the data about the erasure",
+      "Maintain up\u2011to\u2011date records of processing activities including erasure timelines and security measures"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "f1": 0.5,
+    "seconds": 1.53,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1601,
+    "tokens_out": 574,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 17', 'GDPR Art. 19', 'GDPR Art. 15', 'GDPR Art. 34', 'GDPR Art. 30']"
+    ]
+  },
+  {
+    "id": "T09",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 4",
+      "AI Act Art. 50",
+      "AI Act Art. 14",
+      "GDPR Art. 32",
+      "GDPR Art. 9",
+      "NIS2 Art. 11",
+      "NIS2 Art. 13",
+      "NIS2 Art. 14"
+    ],
+    "ai_requirements": [
+      "AI literacy training for staff operating the chatbot",
+      "Inform users they are interacting with an AI system",
+      "Mark AI\u2011generated responses in a machine\u2011readable format",
+      "Implement human oversight of the chatbot's outputs",
+      "Apply technical and organizational measures to ensure confidentiality, integrity and availability of personal health data",
+      "Implement safeguards for processing special category health data",
+      "Conduct risk assessment and risk management for the chatbot and supporting IT systems",
+      "Establish incident detection, response and reporting procedures",
+      "Maintain security of network and information systems (e.g., encryption, access controls)"
+    ],
+    "recall": 0.5,
+    "precision": 0.125,
+    "f1": 0.2,
+    "seconds": 3.03,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1425,
+    "tokens_out": 1241,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 4', 'AI Act Art. 50', 'AI Act Art. 3', 'AI Act Art. 89', 'AI Act Art. 14']"
+    ]
+  },
+  {
+    "id": "T10",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "NIS2 Art. 12",
+      "NIS2 Art. 10",
+      "NIS2 Art. 22",
+      "AI Act Art. 20",
+      "AI Act Art. 55",
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34"
+    ],
+    "ai_requirements": [
+      "Conduct coordinated vulnerability disclosure via the designated CSIRT",
+      "Ensure the CSIRT has adequate resources and a secure, resilient communication infrastructure for incident handling",
+      "Perform a coordinated security risk assessment of the patient portal\u2019s critical supply chain",
+      "Apply immediate corrective actions to remediate the vulnerability (e.g., patch, disable, withdraw)",
+      "Implement adequate cybersecurity protection for any high\u2011risk AI components used in the portal",
+      "Apply appropriate technical and organisational measures to ensure confidentiality, integrity and availability of personal data",
+      "Notify the supervisory authority of the personal data breach without undue delay",
+      "Communicate the breach to affected data subjects where the risk is high"
+    ],
+    "recall": 0.5,
+    "precision": 0.125,
+    "f1": 0.2,
+    "seconds": 2.28,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1470,
+    "tokens_out": 937,
+    "trace": [
+      "RAG: retrieved ['NIS2 Art. 12', 'NIS2 Art. 22', 'NIS2 Art. 10', 'AI Act Art. 20', 'AI Act Art. 55']"
+    ]
+  },
+  {
+    "id": "T11",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "NIS2 Art. 20"
+    ],
+    "ai_requirements": [
+      "Approval of cybersecurity risk-management measures by the hospital board",
+      "Cybersecurity training for board members"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "seconds": 0.92,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1369,
+    "tokens_out": 335,
+    "trace": [
+      "RAG: retrieved ['NIS2 Art. 20', 'NIS2 Art. 18', 'AI Act Art. 42', 'NIS2 Art. 7', 'NIS2 Art. 1']"
+    ]
+  },
+  {
+    "id": "T12",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art 32",
+      "GDPR Art 5",
+      "NIS2 Art 10",
+      "NIS2 Art 11",
+      "NIS2 Art 12",
+      "NIS2 Art 13",
+      "NIS2 Art 14"
+    ],
+    "ai_requirements": [
+      "Encryption of patient data on USB drives",
+      "Access controls and authentication for removable media use",
+      "Policy prohibiting unauthorized personal USB devices",
+      "Logging and monitoring of USB data transfers",
+      "Staff training on secure handling of personal health data",
+      "Incident response procedures for USB\u2011related breaches",
+      "Data minimisation and purpose limitation for transferred files",
+      "Regular risk assessments for removable media"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 1.91,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1556,
+    "tokens_out": 798,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 50', 'AI Act Art. 14', 'AI Act Art. 10', 'GDPR Art. 44', 'GDPR Art. 75']"
+    ]
+  },
+  {
+    "id": "T13",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 30",
+      "GDPR Art. 45",
+      "GDPR Art. 13"
+    ],
+    "ai_requirements": [
+      "Apply appropriate safeguards for the transfer of patient data to the US (e.g., Standard Contractual Clauses or reliance on an adequacy decision)",
+      "Maintain a record of processing activities that includes a description of technical and organisational security measures",
+      "Inform data subjects about the international transfer and the safeguards in place"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 2.88,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1427,
+    "tokens_out": 1194,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 50', 'GDPR Art. 30', 'GDPR Art. 45', 'GDPR Art. 13', 'GDPR Art. 86']"
+    ]
+  },
+  {
+    "id": "T14",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 30"
+    ],
+    "ai_requirements": [
+      "Maintain a written record of processing activities (ROPA)"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "seconds": 1.03,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1748,
+    "tokens_out": 346,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 30', 'GDPR Art. 15', 'GDPR Art. 32', 'GDPR Art. 89', 'GDPR Art. 4']"
+    ]
+  },
+  {
+    "id": "T15",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 37",
+      "GDPR Art. 38",
+      "GDPR Art. 39",
+      "GDPR Art. 35",
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "NIS2 Art. 8",
+      "AI Act Art. 9",
+      "AI Act Art. 15"
+    ],
+    "ai_requirements": [
+      "Appointment of a Data Protection Officer",
+      "Ensure DPO independence, resources and reporting line to top management",
+      "Involve DPO in all data\u2011protection matters",
+      "Conduct Data Protection Impact Assessments for high\u2011risk processing",
+      "Implement technical and organisational security measures such as pseudonymisation, encryption, confidentiality, integrity, availability and resilience of processing systems",
+      "Ensure ability to restore availability and access to personal data promptly after incidents",
+      "Regularly test, assess and evaluate the effectiveness of security measures",
+      "Implement risk\u2011management and security policies for network and information systems as required for essential entities",
+      "Report significant security incidents to the competent authority",
+      "Ensure security of supply chain and third\u2011party services",
+      "Maintain documented information\u2011security policies and procedures",
+      "If AI systems are used, establish a risk\u2011management system for high\u2011risk AI",
+      "Apply data\u2011governance and quality measures for AI training, validation and testing data",
+      "Guarantee robustness, accuracy and cybersecurity of high\u2011risk AI systems"
+    ],
+    "recall": 1.0,
+    "precision": 0.09090909090909091,
+    "f1": 0.16666666666666669,
+    "seconds": 2.42,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1696,
+    "tokens_out": 1009,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 37', 'GDPR Art. 38', 'GDPR Art. 39', 'GDPR Art. 35', 'GDPR Art. 32']"
+    ]
+  },
+  {
+    "id": "T16",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "NIS2 Art. 9",
+      "NIS2 Art. 1",
+      "NIS2 Art. 29",
+      "GDPR Art. 32"
+    ],
+    "ai_requirements": [
+      "Designate and resource a competent cyber crisis management authority",
+      "Develop and maintain a national large\u2011scale cybersecurity incident and crisis response plan covering objectives, tasks, responsibilities and procedures",
+      "Identify capabilities, assets and procedures to be deployed during a cyber crisis",
+      "Implement cybersecurity risk\u2011management measures for critical entities",
+      "Participate in voluntary cybersecurity information\u2011sharing arrangements with relevant entities and suppliers",
+      "Apply appropriate technical and organisational measures to ensure the security of personal data"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 2.23,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1530,
+    "tokens_out": 901,
+    "trace": [
+      "RAG: retrieved ['NIS2 Art. 9', 'NIS2 Art. 18', 'NIS2 Art. 1', 'NIS2 Art. 16', 'NIS2 Art. 29']"
+    ]
+  },
+  {
+    "id": "T17",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 92",
+      "AI Act Art. 89",
+      "AI Act Art. 50",
+      "AI Act Art. 53",
+      "GDPR Art. 32",
+      "GDPR Art. 25",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7"
+    ],
+    "ai_requirements": [
+      "Conduct evaluations of the AI model\u2019s compliance and systemic risk",
+      "Provide authorized access to the AI model (e.g., via APIs or source code) when requested by authorities",
+      "Monitor the effective implementation and compliance of the AI system with the regulation",
+      "Inform patients that they are interacting with an AI system",
+      "Mark AI\u2011generated outputs in a machine\u2011readable format to indicate they are synthetic",
+      "Maintain up-to-date technical documentation of the model, including training and testing data and evaluation results",
+      "Supply documentation to downstream providers so they understand the model\u2019s capabilities and limitations",
+      "Apply appropriate technical and organisational measures to ensure the security of personal data processed by the AI tool",
+      "Implement data\u2011protection\u2011by\u2011design and by\u2011default measures for the AI system",
+      "Adopt risk\u2011management measures for the network and information systems used to deliver the AI tool",
+      "Establish incident\u2011handling procedures for security or data\u2011protection breaches",
+      "Adopt and maintain security policies and procedures for the AI system"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 2.38,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1600,
+    "tokens_out": 959,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 92', 'AI Act Art. 89', 'AI Act Art. 50', 'AI Act Art. 75', 'AI Act Art. 53']"
+    ]
+  },
+  {
+    "id": "T18",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 73",
+      "AI Act Art. 16",
+      "AI Act Art. 20",
+      "NIS2 Art. 31",
+      "NIS2 Art. 22",
+      "GDPR Art. 33",
+      "GDPR Art. 34"
+    ],
+    "ai_requirements": [
+      "Report serious incidents involving high\u2011risk AI systems to market\u2011surveillance authorities promptly",
+      "Maintain a quality management system for high\u2011risk AI systems",
+      "Provide clear provider contact information on the AI system or its documentation",
+      "Keep technical documentation for the AI system",
+      "Retain automatically generated logs of the AI system",
+      "Take corrective actions (withdraw, disable, recall) and inform relevant parties when non\u2011conformity is discovered",
+      "Investigate causes of risks and inform market\u2011surveillance authorities",
+      "Notify the competent authority of cybersecurity incidents affecting essential services (healthcare) within 24\u202fhours",
+      "Implement appropriate risk\u2011management and security measures for network and information systems handling AI",
+      "Notify the supervisory authority of personal data breaches within 72\u202fhours",
+      "Communicate personal data breaches to affected data subjects without undue delay when high risk"
+    ],
+    "recall": 1.0,
+    "precision": 0.14285714285714285,
+    "f1": 0.25,
+    "seconds": 3.2,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1597,
+    "tokens_out": 1382,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 73', 'AI Act Art. 16', 'AI Act Art. 20', 'AI Act Art. 89', 'AI Act Art. 5']"
+    ]
+  },
+  {
+    "id": "T19",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 14",
+      "AI Act Art. 49",
+      "AI Act Art. 5",
+      "AI Act Art. 82",
+      "GDPR Art. 32",
+      "NIS2 Art. 11",
+      "NIS2 Art. 14"
+    ],
+    "ai_requirements": [
+      "Human oversight mechanisms for the AI system",
+      "Registration of the high\u2011risk AI system and its deployment",
+      "Prohibition of exploitative techniques that target vulnerable patients",
+      "Capability to apply corrective actions promptly when a risk is identified",
+      "Technical and organisational measures ensuring confidentiality, integrity and availability of health data",
+      "Risk\u2011management framework for network and information systems, including regular testing and supply\u2011chain security",
+      "Incident detection, response and reporting procedures to the competent authority"
+    ],
+    "recall": 0.5,
+    "precision": 0.14285714285714285,
+    "f1": 0.22222222222222224,
+    "seconds": 2.48,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1817,
+    "tokens_out": 1006,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 3', 'AI Act Art. 49', 'AI Act Art. 5', 'AI Act Art. 82', 'AI Act Art. 14']"
+    ]
+  },
+  {
+    "id": "T20",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 4"
+    ],
+    "ai_requirements": [
+      "Provide AI literacy training to staff and operators of AI systems"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "seconds": 1.02,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1275,
+    "tokens_out": 322,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 4', 'AI Act Art. 92', 'AI Act Art. 14', 'AI Act Art. 64', 'AI Act Art. 50']"
+    ]
+  },
+  {
+    "id": "T21",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [],
+    "ai_requirements": [
+      "Secure collection, storage, and transmission of personal data",
+      "Implement access controls and authentication mechanisms",
+      "Ensure confidentiality, integrity and availability of patient data",
+      "Provide mechanisms to respect data subject rights (access, rectification, erasure)",
+      "Maintain records of processing activities and conduct data protection impact assessments"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 1.57,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1562,
+    "tokens_out": 622,
+    "trace": [
+      "RAG: retrieved ['NIS2 Art. 28', 'AI Act Art. 35', 'GDPR Art. 4', 'NIS2 Art. 27', 'AI Act Art. 49']"
+    ]
+  },
+  {
+    "id": "T22",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 35",
+      "AI Act Art. 14",
+      "AI Act Art. 4",
+      "AI Act Art. 50",
+      "AI Act Art. 5",
+      "NIS2 Art. 11",
+      "NIS2 Art. 12",
+      "NIS2 Art. 14"
+    ],
+    "ai_requirements": [
+      "Implement appropriate technical and organisational security measures to protect staff emotion data (confidentiality, integrity, availability).",
+      "Conduct a Data Protection Impact Assessment for the high\u2011risk AI system.",
+      "Ensure effective human oversight over the AI system during operation.",
+      "Provide AI literacy training for staff and operators handling the system.",
+      "Inform staff that they are interacting with an AI system (transparency).",
+      "Avoid exploiting staff vulnerabilities; ensure the system does not manipulate emotions.",
+      "Apply risk management measures for network and information systems as required for essential services.",
+      "Establish incident handling and reporting procedures for security incidents.",
+      "Secure the supply chain and third\u2011party components of the AI system."
+    ],
+    "recall": 1.0,
+    "precision": 0.1111111111111111,
+    "f1": 0.19999999999999998,
+    "seconds": 3.55,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1526,
+    "tokens_out": 1491,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 5', 'AI Act Art. 4', 'AI Act Art. 14', 'AI Act Art. 50', 'AI Act Art. 92']"
+    ]
+  },
+  {
+    "id": "T23",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "NIS2 Art. 21"
+    ],
+    "ai_requirements": [
+      "Business continuity planning",
+      "Backup management",
+      "Disaster recovery procedures",
+      "Crisis management"
+    ],
+    "recall": 1.0,
+    "precision": 1.0,
+    "f1": 1.0,
+    "seconds": 1.34,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1627,
+    "tokens_out": 474,
+    "trace": [
+      "RAG: retrieved ['NIS2 Art. 9', 'NIS2 Art. 29', 'NIS2 Art. 21', 'NIS2 Art. 16', 'AI Act Art. 55']"
+    ]
+  },
+  {
+    "id": "T24",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 33",
+      "GDPR Art. 34",
+      "GDPR Art. 30",
+      "NIS2 Art. 5",
+      "AI Act Art. 9"
+    ],
+    "ai_requirements": [
+      "Encrypt personal data stored on laptops and other devices",
+      "Apply pseudonymisation where feasible",
+      "Ensure ongoing confidentiality, integrity, availability, and resilience of processing systems",
+      "Restore availability and access to personal data promptly after a physical or technical incident",
+      "Regularly test, assess and evaluate the effectiveness of technical and organisational security measures",
+      "Detect and report personal data breaches to the supervisory authority without undue delay and no later than 72 hours",
+      "Communicate high\u2011risk breaches to affected data subjects without undue delay",
+      "Maintain up\u2011to\u2011date records of processing activities, including description of security measures",
+      "Implement risk\u2011management and incident\u2011handling procedures in line with NIS2 requirements",
+      "Adopt a risk\u2011management system for AI systems that includes data security and governance"
+    ],
+    "recall": 1.0,
+    "precision": 0.3333333333333333,
+    "f1": 0.5,
+    "seconds": 2.34,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1778,
+    "tokens_out": 973,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 32', 'GDPR Art. 17', 'GDPR Art. 34', 'GDPR Art. 30', 'GDPR Art. 33']"
+    ]
+  },
+  {
+    "id": "T25",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 30",
+      "GDPR Art. 44",
+      "GDPR Art. 32"
+    ],
+    "ai_requirements": [
+      "Maintain a record of processing activities that includes a description of technical and organisational security measures",
+      "Ensure appropriate technical and organisational safeguards for the transfer of personal health data to another provider, preserving the level of protection",
+      "Apply appropriate security measures (e.g., encryption, integrity checks) during the data transfer to protect confidentiality and integrity"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 2.24,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1173,
+    "tokens_out": 958,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 30', 'GDPR Art. 98', 'GDPR Art. 44', 'GDPR Art. 9', 'GDPR Art. 86']"
+    ]
+  },
+  {
+    "id": "T26",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 14",
+      "AI Act Art. 9",
+      "AI Act Art. 16",
+      "AI Act Art. 17",
+      "GDPR Art. 32",
+      "NIS2 Art. 5",
+      "NIS2 Art. 6",
+      "NIS2 Art. 7",
+      "NIS2 Art. 8",
+      "NIS2 Art. 10"
+    ],
+    "ai_requirements": [
+      "Human oversight of the AI system",
+      "Risk management system throughout the AI lifecycle",
+      "Quality management system for AI development",
+      "Comprehensive technical documentation of the AI system",
+      "Automatic logging of AI system operations",
+      "Conformity assessment before placing the system into service",
+      "CE marking and registration of the AI system",
+      "Confidentiality, integrity and availability of personal health data",
+      "Risk management measures for network and information systems",
+      "Incident handling and reporting procedures",
+      "Security policies and procedures for the organization",
+      "Supply chain security controls"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 3.59,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1662,
+    "tokens_out": 1581,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 14', 'AI Act Art. 9', 'AI Act Art. 16', 'AI Act Art. 17', 'AI Act Art. 90']"
+    ]
+  },
+  {
+    "id": "T27",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 9",
+      "AI Act Art. 14",
+      "AI Act Art. 17",
+      "AI Act Art. 20",
+      "AI Act Art. 49"
+    ],
+    "ai_requirements": [
+      "Establish, implement, document and maintain a risk management system throughout the AI system lifecycle",
+      "Implement human oversight mechanisms for the AI system",
+      "Put in place a quality management system covering design, development, testing and data management",
+      "Take corrective actions and inform relevant parties when non\u2011conformity is discovered",
+      "Register the high\u2011risk AI system and the provider/deployer in the EU AI database"
+    ],
+    "recall": 1.0,
+    "precision": 0.2,
+    "f1": 0.33333333333333337,
+    "seconds": 1.73,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1711,
+    "tokens_out": 658,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 9', 'AI Act Art. 14', 'AI Act Art. 17', 'AI Act Art. 20', 'AI Act Art. 49']"
+    ]
+  },
+  {
+    "id": "T28",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "AI Act Art. 15",
+      "AI Act Art. 55",
+      "GDPR Art. 32",
+      "NIS2 Art. 11"
+    ],
+    "ai_requirements": [
+      "Achieve appropriate level of accuracy throughout the AI system\u2019s lifecycle",
+      "Achieve appropriate level of robustness, including technical redundancy and fail\u2011safe plans",
+      "Implement adequate cybersecurity measures to protect against cyber\u2011attacks, ensuring confidentiality, integrity, availability and resilience",
+      "Conduct adversarial testing and model evaluation to identify and mitigate security risks",
+      "Apply technical and organisational risk\u2011management measures and incident\u2011handling procedures",
+      "Document accuracy metrics and security measures as required"
+    ],
+    "recall": 1.0,
+    "precision": 0.25,
+    "f1": 0.4,
+    "seconds": 2.15,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1585,
+    "tokens_out": 854,
+    "trace": [
+      "RAG: retrieved ['AI Act Art. 15', 'AI Act Art. 14', 'AI Act Art. 42', 'AI Act Art. 55', 'AI Act Art. 50']"
+    ]
+  },
+  {
+    "id": "T29",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 13",
+      "GDPR Art. 14"
+    ],
+    "ai_requirements": [
+      "Provide data subjects with the controller\u2019s identity and contact details, DPO contact, processing purposes, legal basis, categories of personal data, recipients and any intended third\u2011country transfers",
+      "Obtain a lawful basis (e.g., explicit consent) for using patient contact details for marketing communications"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 1.59,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1484,
+    "tokens_out": 590,
+    "trace": [
+      "RAG: retrieved ['GDPR Art. 14', 'GDPR Art. 13', 'AI Act Art. 45', 'AI Act Art. 34', 'GDPR Art. 67']"
+    ]
+  },
+  {
+    "id": "T30",
+    "config": "rag1_mcp0_multi0",
+    "rag": 1,
+    "mcp": 0,
+    "multi": 0,
+    "rep": 1,
+    "model": "openai/gpt-oss-120b",
+    "ai_articles": [
+      "GDPR Art. 32",
+      "GDPR Art. 28",
+      "NIS2 Art. 32",
+      "NIS2 Art. 22"
+    ],
+    "ai_requirements": [
+      "Conduct security due diligence and risk assessment of third\u2011party cleaning contractor before granting network access",
+      "Implement contractual security obligations and ensure the contractor provides sufficient guarantees for cybersecurity",
+      "Apply access control and least\u2011privilege principles for third\u2011party users on the internal network",
+      "Perform regular security audits and supply\u2011chain risk assessments of third\u2011party access"
+    ],
+    "recall": 0.0,
+    "precision": 0.0,
+    "f1": 0.0,
+    "seconds": 1.88,
+    "calls": 1,
+    "tool_calls": 0,
+    "tokens_in": 1493,
+    "tokens_out": 736,
+    "trace": [
+      "RAG: retrieved ['NIS2 Art. 37', 'NIS2 Art. 32', 'NIS2 Art. 22', 'AI Act Art. 92', 'AI Act Art. 46']"
+    ]
+  }
+]

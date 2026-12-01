@@ -1,0 +1,35 @@
+SUMMARY (mean per configuration, best first)
+          config  rag  mcp  multi  runs  recall  precision    f1  f1_sd  seconds    tokens  tool_calls
+rag1_mcp1_multi0    1    1      0    30   0.739      0.403 0.467  0.328   10.121 16029.767       3.633
+rag0_mcp1_multi0    0    1      0    30   0.678      0.378 0.449  0.349   13.319 14840.833       4.733
+rag1_mcp1_multi1    1    1      1    30   0.661      0.282 0.348  0.302   19.904 24801.233       4.700
+rag1_mcp0_multi0    1    0      0    30   0.522      0.284 0.317  0.333    2.696  2380.433       0.000
+rag0_mcp1_multi1    0    1      1    30   0.594      0.187 0.260  0.260   19.671 21303.367       5.600
+rag0_mcp0_multi0    0    0      0    30   0.411      0.174 0.224  0.255    2.472  1358.067       0.000
+rag1_mcp0_multi1    1    0      1    30   0.494      0.164 0.224  0.261    5.562  3760.333       0.000
+rag0_mcp0_multi1    0    0      1    30   0.344      0.081 0.122  0.157    5.433  2685.133       0.000
+
+3-WAY ANOVA ON F1 (task as block)
+                         sum_sq     df        F  PR(>F)  partial_eta_sq
+C(rag)                   0.3406    1.0   8.6435  0.0037          0.0408
+C(mcp)                   1.5228    1.0  38.6488  0.0000          0.1599
+C(multi)                 0.9512    1.0  24.1426  0.0000          0.1063
+C(id)                   11.0562   29.0   9.6760  0.0000          0.5802
+C(rag):C(mcp)            0.0293    1.0   0.7437  0.3895          0.0036
+C(rag):C(multi)          0.0240    1.0   0.6095  0.4359          0.0030
+C(mcp):C(multi)          0.0479    1.0   1.2168  0.2713          0.0060
+C(rag):C(mcp):C(multi)   0.0136    1.0   0.3463  0.5569          0.0017
+Residual                 7.9984  203.0      NaN     NaN             NaN
+
+IN PLAIN WORDS (significant if p < 0.05)
+  RAG                        p = 0.0037  partial eta^2 = 0.041  -> SIGNIFICANT
+  MCP                        p = 0.0000  partial eta^2 = 0.160  -> SIGNIFICANT
+  Multi-agent                p = 0.0000  partial eta^2 = 0.106  -> SIGNIFICANT
+  RAG x MCP                  p = 0.3895  partial eta^2 = 0.004  -> not significant
+  RAG x Multi-agent          p = 0.4359  partial eta^2 = 0.003  -> not significant
+  MCP x Multi-agent          p = 0.2713  partial eta^2 = 0.006  -> not significant
+  RAG x MCP x Multi-agent    p = 0.5569  partial eta^2 = 0.002  -> not significant
+
+RAG          off F1 = 0.264   on F1 = 0.339   change = +0.075
+MCP          off F1 = 0.222   on F1 = 0.381   change = +0.159
+Multi-agent  off F1 = 0.364   on F1 = 0.238   change = -0.126

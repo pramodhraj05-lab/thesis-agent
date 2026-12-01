@@ -3,3 +3,4 @@
 __pycache__/
 rag/chroma_db/
 .streamlit/secrets.toml
+audit/

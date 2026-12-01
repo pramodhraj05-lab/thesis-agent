@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compliance Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=4">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%2322d3ee' d='M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z'/></svg>">
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow g1"></div><div class="bg-glow g2"></div>
+
+  <!-- Login screen -->
+  <section id="login" class="login hidden">
+    <div class="login-card glass">
+      <div class="brand big"><span class="shield"></span><div><b>Compliance Agent</b><small>Agentic AI · EU security compliance</small></div></div>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to map security requirements to GDPR, NIS2 and the EU AI Act.</p>
+      <form id="login-form">
+        <label>Username<input id="lu" autocomplete="username" required></label>
+        <label>Password<input id="lp" type="password" autocomplete="current-password" required></label>
+        <button class="btn primary wide" type="submit">Sign in</button>
+        <p id="login-err" class="err"></p>
+      </form>
+      <div class="law-row"><span class="pill gdpr">GDPR</span><span class="pill nis2">NIS2</span><span class="pill ai">AI Act</span></div>
+    </div>
+    <p class="foot">MSc thesis prototype · Dublin Business School</p>
+  </section>
+
+  <!-- Main app -->
+  <div id="app" class="shell hidden">
+    <aside class="side">
+      <div class="brand"><span class="shield"></span><div><b>Compliance Agent</b><small>v1.0 · thesis build</small></div></div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <div class="status"><span class="dot"></span><span id="model-name">model</span></div>
+        <div class="user"><span class="avatar" id="avatar">P</span><div><b id="user-name">user</b><small>Researcher</small></div>
+          <button class="icon-btn" id="logout" title="Log out">⏻</button></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="top">
+        <button class="icon-btn menu" id="menu">☰</button>
+        <div><div class="crumb" id="crumb">Overview</div><h2 id="title">Overview</h2></div>
+        <div class="top-right"><span class="pill ghost mono" id="clock"></span></div>
+      </header>
+      <div id="page" class="page"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js?v=4"></script>
+</body>
+</html>
