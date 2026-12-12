@@ -1,97 +1,70 @@
-"""Document mapper: read a PDF (e.g. a hospital security policy), pull out the
-security requirements in it, and map each one to GDPR / NIS2 / AI Act articles.
+"""Document mapper (website): read a PDF such as a hospital security policy, find the security
+requirements in it, and map each one to GDPR, NIS2 or AI Act articles.
 
-Flow for each part of the document:
-  1. RAG finds the law articles closest in meaning to that part
-  2. The AI model lists the requirements in it and the articles behind them
-  3. Code checks which articles were really in the retrieved law text (grounding)
+For each part of the document:
+  1. RAG finds the 4 law articles closest in meaning to that part
+  2. The AI lists the requirements, the exact sentence each one comes from, and the articles
+  3. Our code checks the AI's work: is the quoted sentence really in the document,
+     and were the articles really in the law text we gave it?
 """
 from pypdf import PdfReader
-from pydantic import BaseModel
-from agents.model1_baseline import search_laws
-from agents.web_ai import send_web
-from agents.law_lookup import parse
 
-CHUNK_CHARS = 1200   # size of each document part (small = more focused law search)
-MAX_CHUNKS = 8       # free API limit: only the first 8 parts are mapped
+from agents import prompts
+from agents.ai import ask_web
+from agents.laws import parse
+from agents.rag import search_laws
 
-class Mapping(BaseModel):
-    requirement: str
-    quote: str = ""
-    articles: list[str]
-    reason: str
+PART_SIZE = 1200  # characters in each part of the document
+MAX_PARTS = 8     # only the first 8 parts are mapped (keeps the cost low)
 
-class DocAnswer(BaseModel):
-    mappings: list[Mapping]
-
-PROMPT = """You are a security compliance assistant for a hospital.
-Below is part of an organisation's document. Find every security requirement it states or implies.
-For each requirement, copy the exact sentence from the document that states it (word for word, as "quote"),
-list the EU law articles that directly require it, from GDPR, NIS2 and the EU AI Act,
-and give a one-sentence reason. Only list articles whose text directly requires the measure.
-Write each article in this exact format: "GDPR Art. <number>", "NIS2 Art. <number>", "AI Act Art. <number>".
-If the text contains no security requirement, return an empty list.
-
-Document text:
-{chunk}
-
-Relevant law text:
-{law_text}
-
-Reply with JSON only, in exactly this shape:
-{{"mappings": [{{"requirement": "...", "quote": "...", "articles": ["..."], "reason": "..."}}]}}"""
 
 def read_pdf(file):
-    """Return all the text in a PDF (a path or an uploaded file)."""
+    """All the text in a PDF (a file path or an uploaded file)."""
     return "\n".join(page.extract_text() or "" for page in PdfReader(file).pages)
 
-def split_text(text, size=CHUNK_CHARS):
-    """Cut the text into parts of at most `size` characters, at line breaks
-    (PDF text often has no blank lines, so lines are the safest place to cut)."""
-    lines = [l.strip() for l in text.splitlines() if l.strip()]
-    chunks, current = [], ""
+
+def split_text(text, size=PART_SIZE):
+    """Cut the text into parts of at most `size` characters, at line breaks."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    parts = []
+    current = ""
     for line in lines:
-        while len(line) > size:              # a single huge line is cut into pieces
-            chunks.append(line[:size]); line = line[size:]
+        while len(line) > size:  # one very long line is cut into pieces
+            parts.append(line[:size])
+            line = line[size:]
         if current and len(current) + len(line) + 1 > size:
-            chunks.append(current)
+            parts.append(current)
             current = ""
         current += line + "\n"
     if current:
-        chunks.append(current)
-    return chunks
+        parts.append(current)
+    return parts
 
-def squash(text):
-    """Lower-case and single spaces, so line breaks from the PDF do not matter when comparing."""
+
+def same_text(text):
+    """Lower case and single spaces, so PDF line breaks do not matter when we compare text."""
     return " ".join(text.lower().split())
 
-def map_chunk(chunk):
-    """Map one document part. Returns (rows, model that answered)."""
-    law_text, found = search_laws(chunk, k=4)
-    answer, model = send_web(PROMPT.format(chunk=chunk, law_text=law_text), DocAnswer)
-    # compare at article level: "GDPR Art. 32(a)" counts as GDPR Art. 32
-    retrieved = {parse(f) for f in found}
+
+def map_part(part):
+    """Map one part of the document. Returns (rows, the model that answered)."""
+    law_text, found = search_laws(part, k=4)
+    answer, model = ask_web(prompts.DOCUMENT.format(chunk=part, law_text=law_text), "mappings")
+    retrieved = {parse(f) for f in found}  # "GDPR Art. 32(a)" counts as GDPR Art. 32
+
     rows = []
-    for m in answer.mappings:
+    for m in answer["mappings"]:
+        articles = m.get("articles", [])
+        quote = m.get("quote", "")
         rows.append({
-            "Requirement": m.requirement,
-            "Articles": ", ".join(m.articles),
-            "Reason": m.reason,
-            "Quote": m.quote,
-            # quote found = the sentence the AI quoted really is in the document (it did not invent it)
-            "QuoteFound": bool(m.quote.strip()) and squash(m.quote) in squash(chunk),
-            # grounded = every article it gave was in the law text RAG retrieved
-            "Grounded": bool(m.articles) and all(parse(a) in retrieved for a in m.articles),
+            "Requirement": m.get("requirement", ""),
+            "Articles": ", ".join(articles),
+            "Reason": m.get("reason", ""),
+            "Quote": quote,
+            # the sentence the AI quoted really is in the document (it did not make it up)
+            "QuoteFound": bool(quote.strip()) and same_text(quote) in same_text(part),
+            # every article it gave was in the law text that RAG found
+            "Grounded": bool(articles) and all(parse(a) in retrieved for a in articles),
             "Retrieved": ", ".join(found),
         })
     return rows, model
-
-def map_document(text, progress=None):
-    """Map the whole document. `progress(i, n)` is called after each part."""
-    chunks = split_text(text)[:MAX_CHUNKS]
-    rows = []
-    for i, chunk in enumerate(chunks, 1):
-        rows += map_chunk(chunk)[0]
-        if progress:
-            progress(i, len(chunks))
-    return rows, len(chunks)

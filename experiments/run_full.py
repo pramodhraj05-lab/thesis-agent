@@ -1,65 +1,71 @@
-"""The full experiment: 8 configurations (RAG x MCP x MULTI) x 30 tasks x N repeats.
+"""The full experiment: 8 configurations x 30 scenarios.
 
-Resumable: every answer is saved straight away to results/full/<config>_rep<N>.json.
-If it stops (rate limit, no internet), run the same command again and it continues.
+Every answer is saved straight away in results/full/<config>_rep<N>.json.
+If the run stops (rate limit, no internet), run the same command again and it carries on.
 
-Examples:
-  python -m experiments.run_full --reps 2                    # everything
-  python -m experiments.run_full --reps 1 --tasks T01,T02    # quick smoke test
-  python -m experiments.run_full --only rag1_mcp1_multi1     # one configuration
+Run everything once:   python -m experiments.run_full
+Quick test, 2 tasks:   python -m experiments.run_full --tasks T01,T02
+Run it twice:          python -m experiments.run_full --reps 2
 """
-import argparse, json, os, sys, time
-from agents.model1_baseline import MODEL
-from agents.pipeline import CONFIGS, config_name, run
-from agents.scoring import score
+import argparse
+import json
+import os
+import sys
+import time
 
-p = argparse.ArgumentParser()
-p.add_argument("--reps", type=int, default=2, help="how many times each configuration runs")
-p.add_argument("--tasks", default="", help="comma-separated task ids (default: all 30)")
-p.add_argument("--only", default="", help="comma-separated configuration names")
-args = p.parse_args()
+from agents.ai import MODEL
+from agents.pipeline import CONFIGS, config_name, run
+from agents.scoring import f1, score
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--reps", type=int, default=1, help="how many times each configuration runs")
+parser.add_argument("--tasks", default="", help="task ids, for example T01,T02 (default: all 30)")
+args = parser.parse_args()
 
 tasks = json.load(open("data/benchmark/tasks.json"))
 if args.tasks:
     tasks = [t for t in tasks if t["id"] in args.tasks.split(",")]
-configs = [c for c in CONFIGS if not args.only or config_name(*c) in args.only.split(",")]
 os.makedirs("results/full", exist_ok=True)
+started = time.time()
 
-total = args.reps * len(configs) * len(tasks)
-done_now, started = 0, time.time()
 
-for rep in range(1, args.reps + 1):                 # finish repeat 1 of everything before repeat 2
-    for rag, mcp, multi in configs:
+def run_one(task, rag, mcp, multi, rep):
+    """Run one scenario in one configuration and return the result row that we save."""
+    answer, usage, seconds = run(task["scenario"], rag=rag, mcp=mcp, multi=multi)
+    recall, precision = score(answer["articles"], task["expected_articles"])
+    return {
+        "id": task["id"], "config": config_name(rag, mcp, multi), "rag": rag, "mcp": mcp, "multi": multi, "rep": rep,
+        "model": MODEL, "ai_articles": answer["articles"], "ai_requirements": answer["requirements"],
+        "recall": recall, "precision": precision, "f1": f1(recall, precision),
+        "seconds": round(seconds, 2), "calls": usage.calls, "tool_calls": usage.tool_calls,
+        "tokens_in": usage.tokens_in, "tokens_out": usage.tokens_out, "trace": usage.trace,
+    }
+
+
+for rep in range(1, args.reps + 1):
+    for rag, mcp, multi in CONFIGS:
         name = config_name(rag, mcp, multi)
         path = f"results/full/{name}_rep{rep}.json"
         results = json.load(open(path)) if os.path.exists(path) else []
-        done = {r["id"] for r in results}
+        already_done = {r["id"] for r in results}
+
         for task in tasks:
-            if task["id"] in done:
+            if task["id"] in already_done:
                 continue
             print(f"[{name} rep{rep}] {task['id']}...", flush=True)
             try:
-                answer, stats, secs = run(task["scenario"], rag=rag, mcp=mcp, multi=multi)
-            except Exception as e:
-                print(f"\nStopped at {name} rep{rep} {task['id']}: {type(e).__name__}: {str(e)[:300]}")
-                print("Progress is saved. Run the same command again to continue.")
+                row = run_one(task, rag, mcp, multi, rep)
+            except Exception as error:
+                print(f"\nStopped at {name} {task['id']}: {type(error).__name__}: {str(error)[:300]}")
+                print("Progress is saved. Run the same command again to carry on.")
                 sys.exit(1)
-            recall, precision = score(answer.articles, task["expected_articles"])
-            f1 = 2 * recall * precision / (recall + precision) if recall + precision else 0.0
-            results.append({
-                "id": task["id"], "config": name, "rag": rag, "mcp": mcp, "multi": multi, "rep": rep,
-                "model": MODEL, "ai_articles": answer.articles, "ai_requirements": answer.requirements,
-                "recall": recall, "precision": precision, "f1": f1,
-                "seconds": round(secs, 2), "calls": stats.calls, "tool_calls": stats.tool_calls,
-                "tokens_in": stats.tokens_in, "tokens_out": stats.tokens_out, "trace": stats.trace,
-            })
-            json.dump(results, open(path, "w"), indent=2)   # save after every question
-            done_now += 1
-            print(f"   F1={f1:.2f}  recall={recall:.0%}  precision={precision:.0%}  "
-                  f"{secs:.0f}s  {stats.tokens_in + stats.tokens_out} tokens  {stats.tool_calls} tool calls")
-        if results:
-            f1s = [r["f1"] for r in results]
-            print(f"== {name} rep{rep}: {len(results)} tasks, mean F1 = {sum(f1s) / len(f1s):.2f}")
+            results.append(row)
+            json.dump(results, open(path, "w"), indent=2)  # save after every answer
+            print(f"   F1={row['f1']:.2f}  recall={row['recall']:.0%}  precision={row['precision']:.0%}  "
+                  f"{row['seconds']:.0f}s  {row['tokens_in'] + row['tokens_out']} tokens  {row['tool_calls']} tool calls")
 
-print(f"\nAll done. {done_now} new answers in {(time.time() - started) / 60:.0f} minutes.")
-print("Next: python -m experiments.analyse")
+        if results:
+            mean_f1 = sum(r["f1"] for r in results) / len(results)
+            print(f"== {name} rep{rep}: {len(results)} tasks, mean F1 = {mean_f1:.2f}")
+
+print(f"\nAll done in {(time.time() - started) / 60:.0f} minutes. Next: python -m experiments.analyse")

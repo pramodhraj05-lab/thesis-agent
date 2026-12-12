@@ -1,14 +1,16 @@
-chromadb
+# AI and agents
 openai
+mcp
+chromadb
 python-dotenv
 pydantic
 pypdf
+# website
 fastapi
 uvicorn
 python-multipart
 itsdangerous
-mcp
+# statistics
+pandas
 statsmodels
 matplotlib
-streamlit
-pandas

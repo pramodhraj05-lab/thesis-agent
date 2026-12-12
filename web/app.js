@@ -556,7 +556,7 @@ function barChart(rows) {
 }
 async function results(el) {
   el.innerHTML = '<p class="muted">Loading...</p>';
-  const data = await api("/api/results").catch((e) => (toast(e.message, "bad"), { pilot: [], full: [], report: "" }));
+  const data = await api("/api/results").catch((e) => (toast(e.message, "bad"), { full: [], report: "" }));
   const onoff = (v) => v ? '<span class="pill ok">on</span>' : '<span class="pill ghost">off</span>';
   const best = data.full.length ? Math.max(...data.full.map((r) => r.f1)) : 0;
   el.innerHTML = `
@@ -566,9 +566,6 @@ async function results(el) {
       <td>${pct(r.recall)}</td><td>${pct(r.precision)}</td><td><b style="color:${r.f1 === best ? "var(--green)" : "inherit"}">${r.f1.toFixed(2)}</b></td><td>${r.seconds.toFixed(1)}s</td><td>${Math.round(r.tokens).toLocaleString()}</td></tr>`).join("")}</tbody></table></div>
     ${barChart(data.full)}` : '<div class="notice info">No full-experiment results yet. Run: <span class="mono">python -m experiments.run_full</span></div>'}
   ${data.report ? `<div class="section-title"><h3>Statistics (ANOVA)</h3><span>from python -m experiments.analyse</span></div><pre>${esc(data.report)}</pre>` : ""}
-  <div class="section-title"><h3>Pilot · RAG on/off</h3><span>first 30-task run, single agent</span></div>
-  ${data.pilot.length ? `<div class="table-wrap"><table><thead><tr><th>Run</th><th>Questions</th><th>Recall</th><th>Precision</th><th>F1</th></tr></thead><tbody>
-    ${data.pilot.map((r) => `<tr><td class="mono">${esc(r.run)}</td><td>${r.questions}</td><td>${pct(r.recall)}</td><td>${pct(r.precision)}</td><td><b>${r.f1.toFixed(2)}</b></td></tr>`).join("")}</tbody></table></div>` : '<p class="muted">None.</p>'}
   <p class="muted" style="font-size:.85rem;margin-top:.8rem">Recall = share of the correct articles found. Precision = share of the AI's answers that were correct. F1 balances both (higher is better).</p>`;
 }
 
