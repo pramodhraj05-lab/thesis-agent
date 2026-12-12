@@ -4,7 +4,7 @@ This server calls the same AI code as the experiment (agents/ folder).
 
 Run:  uvicorn server:app --reload    then open http://localhost:8000
 """
-import glob, hashlib, hmac, io, json, os, secrets, threading, tomllib, uuid
+import ast, glob, hashlib, hmac, io, json, os, secrets, threading, tomllib, uuid
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, PlainTextResponse
 from fastapi.staticfiles import StaticFiles
@@ -14,6 +14,7 @@ from agents.audit import log_event, read_events
 from agents.doc_mapper import MAX_CHUNKS, map_chunk, read_pdf, split_text
 from agents.law_chat import chat_answer
 from agents.law_lookup import LAWS, load, lookup
+from agents.evidence import article_sources, tool_evidence
 from agents.model1_baseline import MODEL, build_prompt, search_laws
 from agents.model1_baseline import Answer
 from agents.scoring import norm, score
@@ -200,11 +201,15 @@ def scenario(body: ScenarioIn, request: Request):
     out = {"prompt": prompt, "retrieved": found, "requirements": answer.requirements,
            "articles": answer.articles, "source": source, "trace": trace, "cost": cost,
            "config": config_name(body.rag, body.mcp, body.multi)}
+    out["evidence"] = tool_evidence(trace)    # what each MCP tool call returned
+    rag_used = next((ast.literal_eval(t[len("RAG: retrieved "):]) for t in trace if t.startswith("RAG: retrieved ")), found)
+    out["sources"] = article_sources(answer.articles, out["evidence"], rag_used, body.rag)
     if task:
         expected = task["expected_articles"]
         got = {norm(a) for a in answer.articles}
         recall, precision = score(answer.articles, expected)
         out.update(expected=expected, recall=recall, precision=precision,
+                   key_reasons=task.get("reasons", {}), key_requirements=task.get("expected_requirements", []),
                    marks=[{"article": a, "ok": norm(a) in {norm(e) for e in expected}} for a in answer.articles],
                    missed=[e for e in expected if norm(e) not in got])
     log_event(user, "scenario_answered", {"scenario": body.scenario[:300], "config": out["config"],
@@ -287,12 +292,33 @@ class Verified(BaseModel):
     requirement: str
     decision: str
     articles: str
+    reason: str = ""   # reviewer's feedback category, e.g. "Wrong article"
+    note: str = ""     # reviewer's own explanation, free text
 
 @app.post("/api/verify")
 def verified(body: Verified, request: Request):
     """One row checked in the Verify panel: logged straight away."""
     user = current_user(request)
     log_event(user, "row_verified", body.model_dump())
+    return {"ok": True}
+
+class Feedback(BaseModel):
+    where: str              # "chat" or "scenario"
+    helpful: bool
+    reason: str = ""
+    note: str = ""
+    question: str = ""
+    answer: str = ""
+    articles: list[str] = []
+    config: str = ""
+
+@app.post("/api/feedback")
+def feedback(body: Feedback, request: Request):
+    """A reviewer says whether an AI answer helped and, if not, why (kept for review and improvement)."""
+    user = current_user(request)
+    data = body.model_dump()
+    data["question"], data["answer"], data["note"] = data["question"][:500], data["answer"][:1500], data["note"][:2000]
+    log_event(user, "ai_feedback", data)
     return {"ok": True}
 
 # ---------- Audit log ----------

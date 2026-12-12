@@ -12,6 +12,7 @@ const ICONS = {
   lab: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   results: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  rules: '<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h5"/>',
   audit: '<path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
 };
 const SHIELD = '<svg viewBox="0 0 24 24"><path fill="#05070d" d="M12 3.5 6 5.8v5c0 4 2.6 7.6 6 8.7 3.4-1.1 6-4.7 6-8.7v-5z"/><path d="m9.3 12 1.9 1.9 3.6-3.7" stroke="#22d3ee" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -24,7 +25,8 @@ const PAGES = [
   { id: "lab", label: "Scenario lab", sec: "Research", draw: lab },
   { id: "search", label: "Law search", draw: search },
   { id: "results", label: "Results", draw: results },
-  { id: "audit", label: "Audit log", sec: "Governance", draw: audit },
+  { id: "rules", label: "AI & GDPR rules", sec: "Governance", draw: rules },
+  { id: "audit", label: "Audit log", draw: audit },
 ];
 
 // ---------- talking to the backend ----------
@@ -91,6 +93,9 @@ function route() {
   drawNav(p.id); $("#title").textContent = p.label; $("#crumb").textContent = (PAGES.slice(0, PAGES.indexOf(p) + 1).reverse().find((x) => x.sec) || {}).sec || "";
   $(".side").classList.remove("open");
   const page = $("#page"); page.style.animation = "none"; page.offsetHeight; page.style.animation = "";
+  const rem = $("#remind");
+  rem.classList.toggle("hidden", !["mapper", "chat", "lab", "search"].includes(p.id));
+  rem.innerHTML = `⚠ AI output is a draft, not a decision. <b>Always verify</b> each article with the 🔍 Verify links to the official EUR-Lex text before relying on it. <a href="#/rules">Why?</a>`;
   p.draw(page);
 }
 window.addEventListener("hashchange", route);
@@ -221,7 +226,8 @@ function drawMapping() {
   <div class="table-wrap"><table><thead><tr><th>Decision</th><th>Requirement</th><th>Articles</th><th>Reason</th><th>Checks</th></tr></thead><tbody>
   ${rows.map((r, i) => `<tr>
     <td><select data-i="${i}" class="dec dec-${r.Decision}">${["Pending", "Approved", "Rejected", "Edited"].map((o) => `<option ${o === r.Decision ? "selected" : ""}>${o}</option>`).join("")}</select>
-      <button class="btn verify" data-i="${i}">🔍 Verify</button></td>
+      <button class="btn verify" data-i="${i}">🔍 Verify</button>
+      ${r.Feedback || r.Note ? `<div class="rownote" title="${esc(r.Note)}">💬 ${esc(r.Feedback || "note")}${r.Note ? `: ${esc(r.Note.slice(0, 60))}${r.Note.length > 60 ? "…" : ""}` : ""}</div>` : ""}</td>
     <td class="req">${esc(r.Requirement)}</td>
     <td><div>${pills(r.Articles.split(",").map((a) => a.trim()).filter(Boolean))}</div><input data-i="${i}" class="arts" value="${esc(r.Articles)}" title="Edit the articles"></td>
     <td class="why">${esc(r.Reason)}</td>
@@ -239,8 +245,8 @@ function drawMapping() {
     const r = rows[inp.dataset.i]; r.Articles = inp.value; if (r.Decision === "Pending") r.Decision = "Edited"; drawMapping(); }));
   document.querySelectorAll("button.verify").forEach((b) => (b.onclick = () => openVerify(+b.dataset.i)));
   $("#csv").onclick = () => {
-    const cols = ["Decision", "Requirement", "Quote", "Articles", "Reason", "QuoteFound", "Grounded"];
-    const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => `"${String(r[c]).replace(/"/g, '""')}"`).join(","))].join("\n");
+    const cols = ["Decision", "Feedback", "Note", "Requirement", "Quote", "Articles", "Reason", "QuoteFound", "Grounded"];
+    const csv = [cols.join(","), ...rows.map((r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))].join("\n");
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "compliance_mapping.csv"; a.click();
   };
   $("#save").onclick = async () => {
@@ -281,6 +287,8 @@ async function openVerify(i) {
     </div>
     <footer class="df">
       <label>Articles (edit if wrong)<input id="darts" value="${esc(r.Articles)}"></label>
+      <div class="grid g2 fbgrid"><label><span>Feedback reason <span class="muted">· needed to reject or edit</span></span><select id="dreason">${reasonOptions(ROW_REASONS, r.Feedback)}</select></label>
+        <label><span>Your note for the team <span class="muted">· optional</span></span><textarea id="dnote" placeholder="e.g. Remote access is covered by NIS2 Art. 21(2)(j), not GDPR Art. 32">${esc(r.Note || "")}</textarea></label></div>
       <div class="row" style="justify-content:space-between;margin-top:.8rem">
         <div class="row" style="gap:.4rem"><button class="btn" id="dprev" ${i === 0 ? "disabled" : ""}>←</button><button class="btn" id="dnext" ${i === rows.length - 1 ? "disabled" : ""}>→</button></div>
         <div class="row" style="gap:.5rem"><button class="btn bad" data-d="Rejected">✕ Reject</button><button class="btn warnb" data-d="Edited">✎ Save edit</button><button class="btn primary" data-d="Approved">✓ Approve</button></div>
@@ -290,8 +298,10 @@ async function openVerify(i) {
   $("#dclose").onclick = close; host.querySelector(".drawer-bg").onclick = close;
   $("#dprev").onclick = () => openVerify(i - 1); $("#dnext").onclick = () => openVerify(i + 1);
   host.querySelectorAll("[data-d]").forEach((b) => (b.onclick = async () => {
-    r.Articles = $("#darts").value; r.Decision = b.dataset.d;
-    try { await api("/api/verify", { json: { file: doc.info.name, requirement: r.Requirement, decision: r.Decision, articles: r.Articles } }); toast(`Row ${i + 1}: ${r.Decision}`, "ok"); }
+    const reason = $("#dreason").value, note = $("#dnote").value.trim();
+    if (b.dataset.d !== "Approved" && !reason) return toast("Pick a feedback reason to reject or edit", "bad");
+    r.Articles = $("#darts").value; r.Decision = b.dataset.d; r.Feedback = reason; r.Note = note;
+    try { await api("/api/verify", { json: { file: doc.info.name, requirement: r.Requirement, decision: r.Decision, articles: r.Articles, reason, note } }); toast(`Row ${i + 1}: ${r.Decision}`, "ok"); }
     catch (e) { toast(e.message, "bad"); }
     i < rows.length - 1 ? openVerify(i + 1) : close();
   }));
@@ -301,6 +311,30 @@ async function openVerify(i) {
     : `<div class="art glass"><div class="row" style="justify-content:space-between"><div>${lawPill(a.id)}<span class="muted" style="font-size:.8rem">${esc(a.title)} · page ${a.page}</span></div>
        <div class="row" style="gap:.4rem"><a class="btn sm" href="${a.pdf}" target="_blank">📄 Official PDF · p. ${a.page}</a><a class="btn sm" href="${a.eurlex}" target="_blank">EUR-Lex ↗</a></div></div>
        <pre>${esc(a.text)}</pre></div>`).join("");
+}
+
+// ---------- Feedback on AI answers (more than approve / reject) ----------
+const ANSWER_REASONS = ["Wrong article", "Missing article", "Article does not require this", "Too generic to act on", "Explanation unclear or wrong", "Other"];
+const ROW_REASONS = ["Wrong article", "Missing article", "Requirement is not in the document", "Article does not require this", "Too generic to act on", "Other"];
+const reasonOptions = (list, cur = "") => `<option value="">Choose a reason...</option>` + list.map((o) => `<option ${o === cur ? "selected" : ""}>${o}</option>`).join("");
+function feedbackHtml(fb) {
+  if (fb && fb.sent) return `<div class="fb sent">${fb.helpful ? "👍 Marked helpful" : `👎 ${esc(fb.reason)}`}${fb.note ? ` · “${esc(fb.note)}”` : ""} <span class="muted">· saved to the audit log</span></div>`;
+  return `<div class="fb"><span class="muted">Was this useful?</span><button class="btn sm fb-yes">👍 Yes</button><button class="btn sm fb-no">👎 No</button>
+    <div class="fb-form hidden"><select class="fb-reason">${reasonOptions(ANSWER_REASONS)}</select>
+      <textarea class="fb-note" placeholder="Explain for the team, e.g. 'Should be GDPR Art. 35: health data app needs a DPIA'"></textarea>
+      <button class="btn sm primary fb-send">Send feedback</button></div></div>`;
+}
+function wireFeedback(box, state, payload, redraw) {
+  if (!box || state.sent) return;
+  const send = async (helpful) => {
+    const reason = helpful ? "" : $(".fb-reason", box).value, note = helpful ? "" : $(".fb-note", box).value.trim();
+    if (!helpful && !reason) return toast("Pick a reason so the team knows what went wrong", "bad");
+    try { await api("/api/feedback", { json: { ...payload(), helpful, reason, note } }); Object.assign(state, { sent: true, helpful, reason, note }); toast("Thanks, feedback saved to the audit log", "ok"); redraw(); }
+    catch (e) { toast(e.message, "bad"); }
+  };
+  $(".fb-yes", box).onclick = () => send(true);
+  $(".fb-no", box).onclick = () => $(".fb-form", box).classList.remove("hidden");
+  $(".fb-send", box).onclick = () => send(false);
 }
 
 // ---------- Ask the laws (chat) ----------
@@ -323,8 +357,14 @@ function drawMsgs(typing = false) {
   }
   m.innerHTML = chatState.map((x) => x.role === "user" ? `<div class="msg user">${esc(x.text)}</div>`
     : `<div class="msg bot ${x.err ? "err" : ""}">${esc(x.text).replace(/\n/g, "<br>")}${x.cites?.length ? `<div style="margin-top:.7rem">${pills(x.cites)}</div>` : ""}
-       ${x.model ? `<div class="meta">retrieved: ${esc((x.retrieved || []).join(", "))} · ${esc(x.model.split("/").pop())}</div>` : ""}</div>`).join("")
+       ${x.model ? `<div class="meta">retrieved: ${esc((x.retrieved || []).join(", "))} · ${esc(x.model.split("/").pop())}</div>` : ""}
+       ${x.model ? `<div class="fbhost" data-i="${chatState.indexOf(x)}">${feedbackHtml(x.fb)}</div>` : ""}</div>`).join("")
     + (typing ? '<div class="msg bot typing"><span></span><span></span><span></span></div>' : "");
+  m.querySelectorAll(".fbhost").forEach((h) => {
+    const i = +h.dataset.i, x = chatState[i]; x.fb = x.fb || {};
+    const q = chatState.slice(0, i).reverse().find((y) => y.role === "user");
+    wireFeedback(h, x.fb, () => ({ where: "chat", question: q ? q.text : "", answer: x.text, articles: x.cites || [] }), () => { const top = m.scrollTop; drawMsgs(); m.scrollTop = top; });
+  });
   m.scrollTop = m.scrollHeight;
 }
 async function ask(q) {
@@ -372,20 +412,120 @@ function drawLab(r, rag) {
     + r.missed.map((m) => `<span class="pill bad">✗ ${esc(m)}</span>`).join("") : pills(r.articles);
   $("#labout").innerHTML = `<div class="steps">
     <div class="step"><div class="num">1</div><div class="glass card"><h3>Build the prompt</h3>
-      <p>${rag ? `RAG searched 258 articles and found:</p><div style="margin-top:.5rem">${pills(r.retrieved)}</div>` : "RAG is off, so the AI answers from memory only.</p>"}
+      <p>${rag ? `RAG searched 258 articles and put these in the prompt:</p><div style="margin-top:.5rem">${pills(r.retrieved)}</div>` : "RAG is off, so no law text is added to the prompt.</p>"}
+      <p style="margin-top:.6rem">${r.config.includes("mcp1") ? "MCP is on: the agent looks up the official law text itself with its tools (see step 2)." : r.config.includes("multi1") || rag ? "MCP is off: the agent has no tools." : "MCP is off too, so the AI answers from its own memory only."}</p>
       <details><summary>See the exact text sent to the AI</summary><pre>${esc(r.prompt)}</pre></details></div></div>
     <div class="step"><div class="num">2</div><div class="glass card"><h3>The agents at work</h3>
       <p><span class="pill ghost mono">${esc(r.config)}</span><span class="pill ghost">${esc(r.source)}</span>
       ${r.cost && r.cost.calls ? `<span class="pill ghost">${r.cost.calls} model calls</span><span class="pill ghost">${r.cost.tool_calls} tool calls</span><span class="pill ghost">${(r.cost.tokens_in + r.cost.tokens_out).toLocaleString()} tokens</span><span class="pill ghost">${r.cost.seconds}s</span>` : ""}</p>
-      ${r.trace && r.trace.length ? `<ol class="trace">${r.trace.map((t) => `<li>${esc(t)}</li>`).join("")}</ol>` : '<p style="margin-top:.5rem">One agent, one call: no extra steps.</p>'}</div></div>
+      ${r.trace && r.trace.length ? traceHtml(r) : '<p style="margin-top:.5rem">One agent, one call: no extra steps.</p>'}</div></div>
     <div class="step"><div class="num">3</div><div class="glass card"><h3>The answer</h3><div class="grid g2" style="margin-top:.6rem">
       <div><p><b style="color:var(--text)">Security requirements</b></p><ul class="clean">${r.requirements.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>
       <div><p><b style="color:var(--text)">Law articles</b></p><div style="margin-top:.5rem">${marks}</div>
-      ${r.marks ? '<p style="font-size:.78rem;margin-top:.5rem">✓ in answer key · + extra · ✗ missed</p>' : ""}</div></div></div></div>
-    ${r.expected ? `<div class="step"><div class="num">4</div><div class="glass card"><h3>Marking against the answer key</h3><div class="score" style="margin-top:.7rem">
+      ${r.marks ? '<p style="font-size:.78rem;margin-top:.5rem">✓ in answer key · + extra · ✗ missed</p>' : ""}</div></div>
+      ${sourcesHtml(r)}</div></div>
+    ${r.expected ? `<div class="step"><div class="num">4</div><div class="glass card"><h3>Marking against the answer key</h3>
+      <div style="margin-top:.6rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:rgba(2,6,14,.4)"><p><b style="color:var(--text)">The answer key</b> <span class="muted">· fixed before testing (data/benchmark/tasks.json) · rule: an article counts only if its text directly requires the measure</span></p>
+      ${r.expected.map((e) => { const got = (r.marks || []).some((m) => m.ok && m.article.replace(/[\s.]/g, "").toLowerCase() === e.replace(/[\s.]/g, "").toLowerCase());
+        return `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-top:.5rem">${lawPill(e)}${got ? '<span class="pill ok">✓ found</span>' : '<span class="pill bad">✗ missed</span>'}<span class="muted">${esc((r.key_reasons || {})[e] || "")}</span></div>`; }).join("")}
+      ${(r.key_requirements || []).length ? `<p class="muted" style="margin-top:.6rem;font-size:.85rem">Expected requirements: ${r.key_requirements.map(esc).join(" · ")}</p>` : ""}</div>
+      <div class="score" style="margin-top:.7rem">
       <div class="glass kpi"><div class="v c">${pct(r.recall)}</div><div class="l">Recall: share of the correct articles found</div></div>
-      <div class="glass kpi"><div class="v v2">${pct(r.precision)}</div><div class="l">Precision: share of its answers that were correct</div></div></div></div></div>` : ""}
+      <div class="glass kpi"><div class="v v2">${pct(r.precision)}</div><div class="l">Precision: share of its answers that were correct</div></div>
+      <div class="glass kpi"><div class="v g">${(r.recall + r.precision ? 2 * r.recall * r.precision / (r.recall + r.precision) : 0).toFixed(2)}</div><div class="l">F1 = 2 × P × R ÷ (P + R)</div></div></div></div></div>` : ""}
+    ${verifyStep(r, r.expected ? 5 : 4)}
+    <div class="step"><div class="num">${(r.expected ? 5 : 4) + ((r.sources || []).length ? 1 : 0)}</div><div class="glass card"><h3>Your feedback</h3>
+      <p>Approve / reject is not enough: if the answer is not useful, say why, so the team can see where the agent goes wrong.</p>
+      <div id="labfb">${feedbackHtml(r.fb)}</div></div></div>
   </div>`;
+  document.querySelectorAll("button.src-verify").forEach((b) => (b.onclick = () => openSource(r, +b.dataset.i)));
+  r.fb = r.fb || {};
+  wireFeedback($("#labfb"), r.fb, () => ({ where: "scenario", question: $("#scen") ? $("#scen").value : "", answer: r.requirements.join("; "), articles: r.articles, config: r.config }),
+    () => ($("#labfb").innerHTML = feedbackHtml(r.fb)));
+}
+
+// Evidence: each MCP tool call with what the server returned, and where each answer article came from
+function traceHtml(r) {
+  let k = 0;
+  const ev = r.evidence || [];
+  return `<ol class="trace">${r.trace.map((t) => {
+    if (!t.startsWith("MCP: ") || t.startsWith("MCP: discovered")) return `<li>${esc(t)}</li>`;
+    const e = ev[k++];
+    if (!e) return `<li>${esc(t)}</li>`;
+    const call = `${esc(e.tool)}(${esc(Object.values(e.args || {}).join(", "))})`;
+    if (!e.ok) return `<li><span class="pill warn">⚠ ${call}</span> <span class="muted">${esc(e.note)}</span></li>`;
+    const what = e.tool === "get_article" ? `returned the official text of ${esc(e.id)} · PDF page ${e.page}` : `returned ${esc(e.note)}`;
+    const links = e.pdf ? `<div class="row" style="gap:.4rem;margin:.5rem 0"><a class="btn sm" href="${e.pdf}" target="_blank">📄 Official PDF · p. ${e.page}</a><a class="btn sm" href="${e.eurlex}" target="_blank">EUR-Lex ↗</a></div>` : "";
+    return `<li><details class="ev"><summary><span class="pill ok">✓ ${call}</span> <span class="muted">${what}</span></summary>${links}<pre>${esc(e.text)}</pre></details></li>`;
+  }).join("")}</ol>
+  ${ev.length ? '<p class="muted" style="font-size:.78rem;margin-top:.4rem">Click a tool call to see what the MCP server returned. The server only reads the official EUR-Lex files, so this is the exact text the agent received.</p>' : ""}`;
+}
+function sourcesHtml(r) {
+  const src = r.sources || [];
+  if (!src.length) return "";
+  const verified = src.filter((s) => s.read_mcp || s.in_rag).length;
+  const row = (s) => {
+    const tags = [];
+    if (!s.exists) tags.push('<span class="pill bad">✗ does not exist in the official text</span>');
+    if (s.read_mcp) tags.push('<span class="pill ok">📖 read via MCP</span>');
+    if (s.in_rag) tags.push('<span class="pill ok">📚 given by RAG</span>');
+    if (s.exists && !s.read_mcp && !s.in_rag) tags.push('<span class="pill warn">⚠ not read in this run (model memory)</span>');
+    return `<div class="src-row">${lawPill(s.article)}${tags.join("")}</div>`;
+  };
+  return `<div class="src-box"><p><b style="color:var(--text)">Where each article came from</b> <span class="muted">· ${verified} of ${src.length} cited articles were read from the official text in this run</span></p>${src.map(row).join("")}</div>`;
+}
+
+// Step 5: verify every article at its official source
+function howFound(r, s) {
+  const multi = r.config.includes("multi1") ? "Agent 2 (compliance) " : "The agent ";
+  if (!s.exists) return { tag: '<span class="pill bad">✗ does not exist</span>', text: "This article is not in the official text: the AI invented it." };
+  const parts = [];
+  if (s.read_mcp) parts.push(`${multi}opened it with MCP tool call ${s.mcp_call}: get_article("${esc(s.article)}"). The MCP server returned the official text shown below.`);
+  if (s.in_rag) parts.push(`RAG put it in the prompt as result ${s.rag_rank} of ${s.rag_total}, found by meaning search over 258 articles. The agent received the first 1,500 characters.`);
+  if (!parts.length) parts.push("It was not read in this run: no tool call opened it and RAG did not give it. The AI cited it from its own memory, so check it carefully against the official text.");
+  const tag = s.read_mcp ? '<span class="pill ok">📖 MCP</span>' : s.in_rag ? '<span class="pill ok">📚 RAG</span>' : '<span class="pill warn">⚠ memory</span>';
+  return { tag: tag + (s.read_mcp && s.in_rag ? '<span class="pill ok">📚 RAG</span>' : ""), text: parts.join(" ") };
+}
+function verifyStep(r, n) {
+  const src = r.sources || [];
+  if (!src.length) return "";
+  const keyed = new Set((r.marks || []).filter((m) => m.ok).map((m) => m.article));
+  return `<div class="step"><div class="num">${n}</div><div class="glass card"><h3>Verify the sources</h3>
+    <p>Open each article at its official source: how the agent got it, the exact text it received, and the EUR-Lex PDF at the right page.</p>
+    <div class="vlist">${src.map((s, i) => `<div class="vrow">${lawPill(s.article)}${howFound(r, s).tag}
+      ${r.marks ? (keyed.has(s.article) ? '<span class="pill ok">✓ in answer key</span>' : '<span class="pill ghost">+ extra</span>') : ""}
+      <button class="btn sm src-verify" data-i="${i}">🔍 Verify</button></div>`).join("")}</div></div></div>`;
+}
+async function openSource(r, i) {
+  const s = r.sources[i];
+  let host = $("#drawer");
+  if (!host) { host = document.createElement("div"); host.id = "drawer"; document.body.appendChild(host); }
+  const how = howFound(r, s);
+  host.innerHTML = `<div class="drawer-bg"></div><aside class="drawer wide">
+    <header class="dh"><div><div class="crumb">Verify source ${i + 1} of ${r.sources.length}</div><h3>${esc(s.article)}</h3></div><button class="icon-btn" id="dclose">✕</button></header>
+    <div class="vsplit">
+      <div class="dbody">
+        <section><div class="dt"><span class="step-n">1</span>How the agent got it ${how.tag}</div><p>${how.text}</p></section>
+        <section><div class="dt"><span class="step-n">2</span>The official text</div><div id="vtext"><p class="muted">Loading...</p></div></section>
+        <p class="ask">❓ Does this article really require what the scenario needs?</p>
+      </div>
+      <div class="vpdf" id="vpdf"><p class="muted" style="padding:1rem">Loading the official PDF...</p></div>
+    </div>
+    <footer class="df row" style="justify-content:space-between">
+      <button class="btn" id="vprev" ${i === 0 ? "disabled" : ""}>← Previous</button>
+      <button class="btn" id="vnext" ${i === r.sources.length - 1 ? "disabled" : ""}>Next →</button>
+    </footer></aside>`;
+  const close = () => (host.innerHTML = "");
+  $("#dclose").onclick = close; host.querySelector(".drawer-bg").onclick = close;
+  $("#vprev").onclick = () => openSource(r, i - 1); $("#vnext").onclick = () => openSource(r, i + 1);
+  if (!s.exists) { $("#vtext").innerHTML = '<div class="notice bad">Not found in the official GDPR, NIS2 or AI Act text.</div>'; $("#vpdf").innerHTML = ""; return; }
+  const a = await getArticle(s.article);
+  if (a.error) { $("#vtext").innerHTML = `<div class="notice bad">${esc(a.error)}</div>`; return; }
+  const shown = s.read_mcp ? a.text.slice(0, 3000) : s.in_rag ? a.text.slice(0, 1500) : a.text;
+  const label = s.read_mcp ? "Exactly what the MCP tool returned to the agent" : s.in_rag ? "What RAG put in the prompt (first 1,500 characters)" : "The full official article (the agent did not read it)";
+  $("#vtext").innerHTML = `<p class="muted" style="font-size:.82rem">${label} · ${esc(a.title)} · PDF page ${a.page}</p><pre>${esc(shown)}</pre>
+    <div class="row" style="gap:.4rem;margin-top:.6rem"><a class="btn sm" href="${a.pdf}" target="_blank">📄 Open PDF in a new tab</a><a class="btn sm" href="${a.eurlex}" target="_blank">EUR-Lex ↗</a></div>`;
+  $("#vpdf").innerHTML = `<iframe src="${a.pdf}" title="Official PDF of ${esc(a.title)}, page ${a.page}"></iframe>`;
 }
 
 // ---------- Law search ----------
@@ -432,6 +572,57 @@ async function results(el) {
   <p class="muted" style="font-size:.85rem;margin-top:.8rem">Recall = share of the correct articles found. Precision = share of the AI's answers that were correct. F1 balances both (higher is better).</p>`;
 }
 
+// ---------- AI & GDPR rules (information page) ----------
+const RULES = [
+  { law: "GDPR", title: "When AI is used on personal data", items: [
+    ["GDPR Art. 22", "Automated decisions", "People have the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects. Where it is allowed, they keep the right to human intervention, to give their view and to contest the decision."],
+    ["GDPR Art. 13", "Tell people up front", "When data is collected, people must be told if automated decision-making is used, with meaningful information about the logic involved and its likely consequences (Art. 13(2)(f); Art. 14 says the same when data comes from elsewhere)."],
+    ["GDPR Art. 15", "Right of access", "People can ask whether automated decision-making is used on them and get the same meaningful information about the logic (Art. 15(1)(h))."],
+    ["GDPR Art. 35", "Impact assessment first", "New technology that is likely to create a high risk, such as automated evaluation of people, needs a data protection impact assessment (DPIA) before it starts."],
+    ["GDPR Art. 5", "Accuracy and accountability", "Personal data must be accurate, and the organisation must be able to show it follows the rules. AI output is not automatically accurate."],
+  ]},
+  { law: "AI Act", title: "Duties for people who use AI systems", items: [
+    ["AI Act Art. 4", "AI literacy", "Staff who use AI systems need enough knowledge and training to use them properly and understand their limits."],
+    ["AI Act Art. 14", "Human oversight", "High-risk AI must be designed so people can oversee it, understand its limits, and decide not to use or to override its output."],
+    ["AI Act Art. 12", "Record-keeping", "High-risk AI must log events automatically so its use can be traced later."],
+    ["AI Act Art. 26", "Deployer duties", "Organisations using high-risk AI must follow the instructions for use, assign competent human oversight, and keep the logs."],
+    ["AI Act Art. 50", "Say it is AI", "People who interact directly with an AI system must be told they are talking to an AI, unless it is obvious."],
+    ["AI Act Art. 86", "Right to an explanation", "A person affected by a decision based on certain high-risk AI output can ask for a clear explanation of the AI's role and the main reasons."],
+  ]},
+];
+const HOW = [
+  ["Decision support, not a decision", "The agent only drafts a mapping. A person approves, edits or rejects every row, so no decision is made solely by the AI.", "GDPR Art. 22"],
+  ["Every answer shows its sources", "Each cited article links to the official EUR-Lex text and the PDF page, so the reviewer can check it.", "AI Act Art. 14"],
+  ["Everything is logged", "AI answers, reviewer decisions and feedback go to the audit log with the user and time.", "AI Act Art. 12"],
+  ["Feedback, not just yes or no", "Reviewers can say why an answer is wrong (wrong or missing article, too generic) and add a note for the team.", "AI Act Art. 14"],
+  ["Clearly labelled as AI", "Answers are marked as AI drafts, with the model name shown.", "AI Act Art. 50"],
+];
+function rules(el) {
+  el.innerHTML = `<div class="notice warn"><span>⚠</span><span><b>Always verify before you rely on an answer.</b> The AI can cite the wrong article or miss one (in testing, even the best setup missed about 1 in 4 correct articles). Use the 🔍 Verify links to read the official EUR-Lex text, then approve, edit or reject.</span></div>
+  <div class="glass card" style="margin-bottom:1rem"><h3>Why this page exists</h3><p>Using AI on compliance work is itself covered by GDPR and the EU AI Act. This page summarises the rules that apply to AI and automated decisions, and how this tool follows them. Click any article to read the official text. This is a research prototype and a plain-language summary, not legal advice.</p></div>
+  ${RULES.map((g) => `<div class="section-title"><h3>${lawPill(g.law)} ${esc(g.title)}</h3></div>
+    <div class="grid g2 rules">${g.items.map(([ref, t, d]) => `<div class="glass card rule"><div class="row" style="justify-content:space-between"><h3>${esc(t)}</h3><button class="btn sm law-open" data-ref="${ref}">${lawPill(ref)} Read ↗</button></div><p>${esc(d)}</p></div>`).join("")}</div>`).join("")}
+  <div class="section-title"><h3>How this tool follows them</h3></div>
+  <div class="glass"><div class="table-wrap" style="border:0"><table><thead><tr><th>Safeguard</th><th>What it does</th><th>Rule</th></tr></thead><tbody>
+    ${HOW.map(([a, b, ref]) => `<tr><td><b>${esc(a)}</b></td><td>${esc(b)}</td><td><button class="btn sm law-open" data-ref="${ref}">${lawPill(ref)}</button></td></tr>`).join("")}
+  </tbody></table></div></div>`;
+  el.querySelectorAll(".law-open").forEach((b) => (b.onclick = () => openLaw(b.dataset.ref)));
+}
+async function openLaw(ref) {
+  let host = $("#drawer");
+  if (!host) { host = document.createElement("div"); host.id = "drawer"; document.body.appendChild(host); }
+  host.innerHTML = `<div class="drawer-bg"></div><aside class="drawer wide">
+    <header class="dh"><div><div class="crumb">Official source</div><h3>${esc(ref)}</h3></div><button class="icon-btn" id="dclose">✕</button></header>
+    <div class="vsplit"><div class="dbody"><section id="vtext"><p class="muted">Loading...</p></section></div><div class="vpdf" id="vpdf"></div></div></aside>`;
+  const close = () => (host.innerHTML = "");
+  $("#dclose").onclick = close; host.querySelector(".drawer-bg").onclick = close;
+  const a = await getArticle(ref);
+  if (a.error) { $("#vtext").innerHTML = `<div class="notice bad">${esc(a.error)}</div>`; return; }
+  $("#vtext").innerHTML = `<p class="muted" style="font-size:.82rem">${esc(a.title)} · PDF page ${a.page}</p><pre>${esc(a.text)}</pre>
+    <div class="row" style="gap:.4rem;margin-top:.6rem"><a class="btn sm" href="${a.pdf}" target="_blank">📄 Open PDF in a new tab</a><a class="btn sm" href="${a.eurlex}" target="_blank">EUR-Lex ↗</a></div>`;
+  $("#vpdf").innerHTML = `<iframe src="${a.pdf}" title="Official PDF, page ${a.page}"></iframe>`;
+}
+
 // ---------- Audit log ----------
 async function audit(el) {
   el.innerHTML = '<p class="muted">Loading...</p>';
@@ -442,8 +633,9 @@ async function audit(el) {
   const summary = (e) => e.action === "chat" ? e.question : e.action === "document_mapped" ? `${e.file} · ${e.parts} parts` :
     e.action === "human_review_saved" ? `${e.file} · ${Object.entries(e.decisions || {}).map(([k, v]) => `${v} ${k}`).join(", ")}` :
     e.action === "scenario_answered" ? (e.scenario || "").slice(0, 80) :
-    e.action === "row_verified" ? `${e.decision}: ${e.requirement} → ${e.articles}` : "";
-  const color = { login: "ghost", logout: "ghost", chat: "gdpr", document_mapped: "nis2", human_review_saved: "ok", scenario_answered: "ai", row_verified: "ok" };
+    e.action === "row_verified" ? `${e.decision}: ${e.requirement} → ${e.articles}${e.reason ? ` · 💬 ${e.reason}` : ""}${e.note ? `: “${e.note}”` : ""}` :
+    e.action === "ai_feedback" ? `${e.helpful ? "👍 helpful" : `👎 ${e.reason}`}${e.note ? `: “${e.note}”` : ""} · ${e.where}: ${(e.question || "").slice(0, 70)}` : "";
+  const color = { login: "ghost", logout: "ghost", chat: "gdpr", document_mapped: "nis2", human_review_saved: "ok", scenario_answered: "ai", row_verified: "ok", ai_feedback: "warn" };
   const draw = () => {
     el.innerHTML = `<div class="notice info">🛡 Every AI action and every human decision is recorded with time and user, so the system can be checked afterwards (EU AI Act Art. 12 record-keeping, Art. 14 human oversight).</div>
     <div class="row" style="justify-content:space-between;margin-bottom:1rem"><div class="row" style="gap:.4rem">${kinds.map((k) => `<button class="chip" data-k="${k}" style="${show.has(k) ? "border-color:var(--cyan);color:var(--text)" : ""}">${k.replace(/_/g, " ")}</button>`).join("")}</div>
