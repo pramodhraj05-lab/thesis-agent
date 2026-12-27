@@ -1,5 +1,3 @@
-"""Audit log (thesis RQ2, AI Act Art. 12 and 14): every AI action and every human
-decision is written as one line in audit/audit_log.jsonl, so it can be checked later."""
 import json, os
 from datetime import datetime, timezone
 

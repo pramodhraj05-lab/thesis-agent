@@ -1,5 +1,3 @@
-// Compliance Agent frontend: plain JavaScript, no build step.
-// Each page is a function that draws HTML into #page and talks to the backend at /api/...
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -29,7 +27,6 @@ const PAGES = [
   { id: "audit", label: "Audit log", draw: audit },
 ];
 
-// ---------- talking to the backend ----------
 async function api(path, opts = {}) {
   const init = { credentials: "same-origin", ...opts };
   if (opts.json) { init.method = init.method || "POST"; init.headers = { "Content-Type": "application/json" }; init.body = JSON.stringify(opts.json); }
@@ -58,7 +55,6 @@ function busyBtn(btn, on, label) {
   else if (btn.dataset.label) btn.innerHTML = btn.dataset.label;
 }
 
-// ---------- login ----------
 function showLogin() { $("#app").classList.add("hidden"); $("#login").classList.remove("hidden"); $("#lu").focus(); }
 
 $("#login-form").addEventListener("submit", async (e) => {
@@ -82,7 +78,6 @@ async function start() {
   route();
 }
 
-// ---------- navigation ----------
 function drawNav(active) {
   $("#nav").innerHTML = PAGES.map((p) => `${p.sec ? `<div class="sec">${p.sec}</div>` : ""}
     <a href="#/${p.id}" class="${p.id === active ? "active" : ""}">${svg(p.id)}${p.label}</a>`).join("");
@@ -101,9 +96,6 @@ function route() {
 window.addEventListener("hashchange", route);
 setInterval(() => ($("#clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) ), 1000);
 
-// ================= PAGES =================
-
-// ---------- Overview ----------
 async function overview(el) {
   el.innerHTML = `
   <section class="hero">
@@ -137,7 +129,6 @@ async function overview(el) {
   } catch (e) { toast(e.message, "bad"); }
 }
 
-// ---------- Document mapper ----------
 const doc = { info: null, rows: [], model: "", chunks: {} };
 
 function mapper(el) {
@@ -255,7 +246,6 @@ function drawMapping() {
   };
 }
 
-// ---------- Verify panel: document sentence + official law side by side ----------
 const lawCache = {};
 async function getArticle(ref) {
   if (!lawCache[ref]) lawCache[ref] = api(`/api/article?ref=${encodeURIComponent(ref)}`).catch((e) => ({ error: e.message, id: ref }));
@@ -313,7 +303,6 @@ async function openVerify(i) {
        <pre>${esc(a.text)}</pre></div>`).join("");
 }
 
-// ---------- Feedback on AI answers (more than approve / reject) ----------
 const ANSWER_REASONS = ["Wrong article", "Missing article", "Article does not require this", "Too generic to act on", "Explanation unclear or wrong", "Other"];
 const ROW_REASONS = ["Wrong article", "Missing article", "Requirement is not in the document", "Article does not require this", "Too generic to act on", "Other"];
 const reasonOptions = (list, cur = "") => `<option value="">Choose a reason...</option>` + list.map((o) => `<option ${o === cur ? "selected" : ""}>${o}</option>`).join("");
@@ -337,7 +326,6 @@ function wireFeedback(box, state, payload, redraw) {
   $(".fb-send", box).onclick = () => send(false);
 }
 
-// ---------- Ask the laws (chat) ----------
 const chatState = [];
 function chat(el) {
   el.innerHTML = `<div class="glass chat"><div class="msgs" id="msgs"></div>
@@ -375,7 +363,6 @@ async function ask(q) {
   if ($("#send")) busyBtn($("#send"), false); drawMsgs();
 }
 
-// ---------- Scenario lab ----------
 let TASKS = null;
 async function lab(el) {
   el.innerHTML = `<div class="glass card">
@@ -444,7 +431,6 @@ function drawLab(r, rag) {
     () => ($("#labfb").innerHTML = feedbackHtml(r.fb)));
 }
 
-// Evidence: each MCP tool call with what the server returned, and where each answer article came from
 function traceHtml(r) {
   let k = 0;
   const ev = r.evidence || [];
@@ -475,7 +461,6 @@ function sourcesHtml(r) {
   return `<div class="src-box"><p><b style="color:var(--text)">Where each article came from</b> <span class="muted">· ${verified} of ${src.length} cited articles were read from the official text in this run</span></p>${src.map(row).join("")}</div>`;
 }
 
-// Step 5: verify every article at its official source
 function howFound(r, s) {
   const multi = r.config.includes("multi1") ? "Agent 2 (compliance) " : "The agent ";
   if (!s.exists) return { tag: '<span class="pill bad">✗ does not exist</span>', text: "This article is not in the official text: the AI invented it." };
@@ -528,7 +513,6 @@ async function openSource(r, i) {
   $("#vpdf").innerHTML = `<iframe src="${a.pdf}" title="Official PDF of ${esc(a.title)}, page ${a.page}"></iframe>`;
 }
 
-// ---------- Law search ----------
 function search(el) {
   el.innerHTML = `<div class="glass card"><form class="row" id="sf"><input id="sq" value="report a data breach within 72 hours" style="flex:1"><button class="btn primary">Search</button></form>
     <p style="margin-top:.7rem;font-size:.85rem">This is exactly what RAG does before the AI answers: find the 5 articles closest in meaning to your words, out of 258.</p></div><div id="sout" style="margin-top:1rem"></div>`;
@@ -542,7 +526,6 @@ function search(el) {
   $("#sf").onsubmit = go; go();
 }
 
-// ---------- Results ----------
 function barChart(rows) {
   const colors = { recall: "#22d3ee", precision: "#a78bfa", f1: "#34d399" };
   const W = Math.max(760, rows.length * 120), H = 300, pad = 40, gw = (W - pad * 2) / rows.length, bw = Math.min(40, gw / 4.5);
@@ -569,7 +552,6 @@ async function results(el) {
   <p class="muted" style="font-size:.85rem;margin-top:.8rem">Recall = share of the correct articles found. Precision = share of the AI's answers that were correct. F1 balances both (higher is better).</p>`;
 }
 
-// ---------- AI & GDPR rules (information page) ----------
 const RULES = [
   { law: "GDPR", title: "When AI is used on personal data", items: [
     ["GDPR Art. 22", "Automated decisions", "People have the right not to be subject to a decision based solely on automated processing that has legal or similarly significant effects. Where it is allowed, they keep the right to human intervention, to give their view and to contest the decision."],
@@ -620,7 +602,6 @@ async function openLaw(ref) {
   $("#vpdf").innerHTML = `<iframe src="${a.pdf}" title="Official PDF, page ${a.page}"></iframe>`;
 }
 
-// ---------- Audit log ----------
 async function audit(el) {
   el.innerHTML = '<p class="muted">Loading...</p>';
   const ev = await api("/api/audit").catch((e) => (toast(e.message, "bad"), []));
@@ -647,6 +628,5 @@ async function audit(el) {
   draw();
 }
 
-// ---------- boot ----------
 document.querySelectorAll(".shield").forEach((s) => (s.innerHTML = SHIELD));
 start().catch(() => showLogin());

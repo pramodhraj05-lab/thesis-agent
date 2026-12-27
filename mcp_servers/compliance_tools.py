@@ -1,18 +1,10 @@
-"""MCP server: two tools that let the AI agent read the official GDPR, NIS2 and AI Act text.
-
-The agent does NOT know these tools in advance. When the MCP switch is on, the agent connects
-here, asks "what tools do you have?" and then decides by itself which ones to call.
-Both tools only READ. They cannot change anything.
-
-Test it on its own:  python -m mcp_servers.compliance_tools
-"""
 from mcp.server.mcpserver import MCPServer
 
 from agents.laws import find_law, lookup, parse, titles
 
 server = MCPServer("compliance-tools", instructions="Read the official text of GDPR, NIS2 and the EU AI Act (from EUR-Lex).")
 
-MAX_TEXT = 3000  # how many characters of an article we send back (keeps the AI's input small)
+MAX_TEXT = 3000
 
 
 @server.tool()
@@ -41,4 +33,4 @@ def get_article(ref: str) -> str:
 
 
 if __name__ == "__main__":
-    server.run()  # talks to the agent through stdin and stdout
+    server.run()

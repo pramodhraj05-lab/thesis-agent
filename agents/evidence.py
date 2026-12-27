@@ -1,20 +1,12 @@
-"""Proof for one run, so a person can check the agent's work on the website.
-
-1. tool_evidence:   for every MCP tool call in the trace, the text the MCP server sent back.
-                    The server only reads the official law files, so we can rebuild the same text here.
-2. article_sources: for every article in the answer, where it came from:
-                    read with an MCP tool, given by RAG, or neither (the AI's own memory).
-"""
 import json
 import re
 
 from agents.laws import find_law, lookup, parse, titles
 
-MAX_TEXT = 3000  # same limit as the MCP server's get_article
+MAX_TEXT = 3000
 
 
 def tool_evidence(trace):
-    """Turn trace lines like 'MCP: get_article({"ref": "GDPR Art. 32"})' into what the tool returned."""
     evidence = []
     for line in trace or []:
         match = re.match(r"^MCP: (\w+)\((.*)\)$", line, re.S)
@@ -51,13 +43,12 @@ def tool_evidence(trace):
 
 
 def article_sources(articles, evidence, retrieved, rag):
-    """For each article in the answer: does it exist, which tool call read it, which RAG place gave it."""
-    read_by_tool = {}  # article -> number of the first tool call that read it
+    read_by_tool = {}
     for number, item in enumerate(evidence, start=1):
         if item["tool"] == "get_article" and item.get("ok"):
             read_by_tool.setdefault(parse(item["id"]), number)
 
-    rag_place = {}  # article -> its place in the RAG list (1 = closest)
+    rag_place = {}
     if rag:
         for place, ref in enumerate(retrieved, start=1):
             rag_place[parse(ref)] = place

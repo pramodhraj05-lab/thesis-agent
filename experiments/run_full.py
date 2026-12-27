@@ -1,12 +1,3 @@
-"""The full experiment: 8 configurations x 30 scenarios.
-
-Every answer is saved straight away in results/full/<config>_rep<N>.json.
-If the run stops (rate limit, no internet), run the same command again and it carries on.
-
-Run everything once:   python -m experiments.run_full
-Quick test, 2 tasks:   python -m experiments.run_full --tasks T01,T02
-Run it twice:          python -m experiments.run_full --reps 2
-"""
 import argparse
 import json
 import os
@@ -30,7 +21,6 @@ started = time.time()
 
 
 def run_one(task, rag, mcp, multi, rep):
-    """Run one scenario in one configuration and return the result row that we save."""
     answer, usage, seconds = run(task["scenario"], rag=rag, mcp=mcp, multi=multi)
     recall, precision = score(answer["articles"], task["expected_articles"])
     return {
@@ -60,7 +50,7 @@ for rep in range(1, args.reps + 1):
                 print("Progress is saved. Run the same command again to carry on.")
                 sys.exit(1)
             results.append(row)
-            json.dump(results, open(path, "w"), indent=2)  # save after every answer
+            json.dump(results, open(path, "w"), indent=2)
             print(f"   F1={row['f1']:.2f}  recall={row['recall']:.0%}  precision={row['precision']:.0%}  "
                   f"{row['seconds']:.0f}s  {row['tokens_in'] + row['tokens_out']} tokens  {row['tool_calls']} tool calls")
 
