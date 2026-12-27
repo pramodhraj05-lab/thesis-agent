@@ -31,7 +31,7 @@ async function api(path, opts = {}) {
   const init = { credentials: "same-origin", ...opts };
   if (opts.json) { init.method = init.method || "POST"; init.headers = { "Content-Type": "application/json" }; init.body = JSON.stringify(opts.json); }
   const res = await fetch(path, init);
-  if (res.status === 401 && path !== "/api/login") { showLogin(); throw new Error("Please log in"); }
+  if (res.status === 401 && path !== "/api/login" && path !== "/api/register") { showLogin(); throw new Error("Please log in"); }
   const data = res.headers.get("content-type")?.includes("json") ? await res.json() : await res.text();
   if (!res.ok) throw new Error(data.detail || data || res.statusText);
   return data;
@@ -64,6 +64,26 @@ $("#login-form").addEventListener("submit", async (e) => {
     await api("/api/login", { json: { username: $("#lu").value, password: $("#lp").value } });
     $("#lp").value = ""; $("#login-err").textContent = ""; await start();
   } catch (err) { $("#login-err").textContent = err.message; }
+  busyBtn(btn, false);
+});
+
+function showForm(name) {
+  $("#login-form").classList.toggle("hidden", name !== "login");
+  $("#register-form").classList.toggle("hidden", name !== "register");
+  $("#login h1").textContent = name === "login" ? "Welcome back" : "Create your account";
+  $(name === "login" ? "#lu" : "#ru").focus();
+}
+$("#to-register").onclick = (e) => { e.preventDefault(); showForm("register"); };
+$("#to-login").onclick = (e) => { e.preventDefault(); showForm("login"); };
+
+$("#register-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if ($("#rp").value !== $("#rp2").value) { $("#register-err").textContent = "The two passwords do not match"; return; }
+  const btn = e.submitter; busyBtn(btn, true, "Creating...");
+  try {
+    await api("/api/register", { json: { username: $("#ru").value, password: $("#rp").value } });
+    $("#rp").value = ""; $("#rp2").value = ""; $("#register-err").textContent = ""; showForm("login"); await start();
+  } catch (err) { $("#register-err").textContent = err.message; }
   busyBtn(btn, false);
 });
 

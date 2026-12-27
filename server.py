@@ -5,6 +5,7 @@ import hmac
 import io
 import json
 import os
+import re
 import secrets
 import threading
 import tomllib
@@ -40,8 +41,15 @@ threading.Thread(target=lambda: [load(law) for law in LAWS], daemon=True).start(
 
 
 def users():
+    if not os.path.exists("users.toml"):
+        return {}
     with open("users.toml", "rb") as f:
         return tomllib.load(f).get("users", {})
+
+
+def save_users(all_users):
+    with open("users.toml", "w") as f:
+        f.write("[users]\n" + "".join(f'{name} = "{hashed}"\n' for name, hashed in all_users.items()))
 
 
 def current_user(request):
@@ -62,13 +70,31 @@ class Login(BaseModel):
 
 @app.post("/api/login")
 def login(body: Login, request: Request):
+    name = body.username.strip().lower()
     hashed = hashlib.sha256(body.password.encode()).hexdigest()
-    known = users().get(body.username)
+    known = users().get(name)
     if not known or not hmac.compare_digest(known, hashed):
         raise HTTPException(401, "Wrong username or password")
-    request.session["user"] = body.username
-    log_event(body.username, "login", {})
-    return {"user": body.username}
+    request.session["user"] = name
+    log_event(name, "login", {})
+    return {"user": name}
+
+
+@app.post("/api/register")
+def register(body: Login, request: Request):
+    name = body.username.strip().lower()
+    if not re.fullmatch(r"[a-z0-9_]{3,30}", name):
+        raise HTTPException(400, "Username must be 3 to 30 letters, numbers or _")
+    if len(body.password) < 6:
+        raise HTTPException(400, "Password must be at least 6 characters")
+    all_users = users()
+    if name in all_users:
+        raise HTTPException(400, "That username is already taken")
+    all_users[name] = hashlib.sha256(body.password.encode()).hexdigest()
+    save_users(all_users)
+    request.session["user"] = name
+    log_event(name, "register", {})
+    return {"user": name}
 
 
 @app.post("/api/logout")
