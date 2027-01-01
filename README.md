@@ -1,39 +1,60 @@
-# Compliance Agent
+# 🛡️ Compliance Agent
 
-This is the working prototype behind my MSc Applied Research Project at Dublin Business School.
+An agent that reads a hospital security scenario, works out the security requirements it needs, and maps each one to the right article of the **GDPR**, the **NIS2 Directive** and the **EU AI Act**. Built as my MSc Applied Research Project at Dublin Business School.
 
-**Design and Evaluation of an Agentic AI Architecture for Automated Security Requirements Collection and Regulatory Compliance Mapping**
-Pramodh Selvaraj (20092022) · Supervisor: Pete Cassidy · January 2027
-
-**Live demo:** LIVE_LINK_HERE (you need a sign-up code to create an account, just ask me)
+**Thesis:** Design and Evaluation of an Agentic AI Architecture for Automated Security Requirements Collection and Regulatory Compliance Mapping
+**Author:** Pramodh Selvaraj (20092022) · **Supervisor:** Pete Cassidy · January 2027
 
 ---
 
-## What this project is about
+## 🚀 Live Demo
 
-Hospitals in Europe have to follow three big sets of rules at the same time: the **GDPR**, the **NIS2 Directive** and the **EU AI Act**. Working out which security measures a situation needs, and which article of which law asks for them, is slow and fiddly work that usually needs an expert.
+| Service | URL |
+|--------|-----|
+| Web app | https://compliance-agent.ashyisland-23e49e44.germanywestcentral.azurecontainerapps.io/ |
+| Source code | https://github.com/pramodhraj05-lab/thesis-agent |
 
-I wanted to see if an agent could help with that. You give it a short hospital scenario, for example *"doctors log in from home to view patient records"*, and it gives you back:
+**Sign up:** click *Create an account*. A sign-up code is needed on the live site, just ask me for it.
+The app goes to sleep when nobody is using it, so the first load can take a minute.
 
-1. the security requirements that situation needs, and
-2. the exact law articles that ask for them, like `GDPR Art. 32` or `NIS2 Art. 21`.
+---
 
-The real question was not "can it answer" but **"which design answers best"**. So I built one program with three parts that can each be switched on or off:
+## 💡 The Idea
+
+Working out which security measures a hospital needs, and which law article asks for each one, is slow work that usually needs an expert. I wanted to find out which agent design does this best, so I built one program with three parts that can each be switched on or off:
 
 | Switch | Off | On |
-|---|---|---|
-| **RAG** | the model works from memory | the 5 closest law articles (out of 258) are found in a ChromaDB database and added to the question |
-| **MCP** | no tools | the agent discovers two tools at run time and uses them to read the official law text before it answers |
+|--------|-----|----|
+| **RAG** | works from memory | finds the 5 closest law articles (out of 258) in ChromaDB and adds them to the question |
+| **MCP** | no tools | discovers two tools at run time and reads the official law text before answering |
 | **Multi-agent** | one agent does everything | agent 1 lists the requirements, agent 2 maps them to the laws |
 
-All switches off is the simple baseline. All switches on is the full system. Everything in between shows what each part really adds.
+All off is the baseline. All on is the full system. Testing every mix shows what each part really adds.
 
-## What I found
+---
 
-I ran every combination (2 × 2 × 2 = 8 setups) on the same 30 hospital scenarios, so 240 answers in total. Each answer was marked against an answer key I wrote before seeing any results.
+## 📋 Features
+
+- 🗂️ **Document mapper:** upload a hospital policy PDF and map each part to law articles
+- 💬 **Ask the laws:** ask a question and get an answer based only on the law text
+- 🧪 **Scenario lab:** pick one of 30 scenarios, flip the three switches and compare the answers
+- 🔎 **Law search:** search all 258 articles of the three laws
+- 📊 **Results:** the full experiment results and chart
+- 📘 **Rules page:** a plain summary of what the GDPR and the AI Act expect
+- ✅ **Human review:** approve, edit or reject every answer, with a reason for edits and rejections
+- 🔗 **Check the source:** every article opens at the official EUR-Lex text
+- 🏷️ **Source tags:** shows if an article was read through MCP, found by RAG, or came from memory
+- 🧾 **Audit log:** every answer and every human decision, with who and when
+- 🔐 **Accounts:** sign up, log in, hashed passwords, and a reset script for forgotten passwords
+
+---
+
+## 📈 Results
+
+8 setups × 30 scenarios = 240 answers, each marked against an answer key written before any results were seen.
 
 | Setup | Recall | Precision | F1 |
-|---|---|---|---|
+|-------|--------|-----------|----|
 | **RAG + MCP (best)** | 0.739 | 0.403 | **0.467** |
 | MCP only | 0.678 | 0.378 | 0.449 |
 | RAG + MCP + Multi-agent | 0.661 | 0.282 | 0.348 |
@@ -43,152 +64,192 @@ I ran every combination (2 × 2 × 2 = 8 setups) on the same 30 hospital scenari
 | RAG + Multi-agent | 0.494 | 0.164 | 0.224 |
 | Multi-agent only | 0.344 | 0.081 | 0.122 |
 
-In plain words:
+- **Reading the real law text helps most:** MCP added about +0.16 F1 and RAG about +0.08. Together they doubled the baseline.
+- **A second agent made it worse** (about −0.13 F1), and slower.
+- **Zero made-up articles** out of 1,421 cited, but extra articles were common, so a person still needs to check.
+- A three-way ANOVA confirmed all three effects, with no real interactions. Details in `results/analysis/`.
 
-- **Reading the real law text helps the most.** MCP added about +0.16 to F1 and RAG added about +0.08. Together they doubled the baseline score.
-- **A second agent made things worse**, not better (about −0.13 F1), and it was slower and used more tokens.
-- **Not a single article was made up** in all 1,421 articles cited. But the agent often listed extra articles that were not really needed, so a person still has to check the answer.
+---
 
-A three-way ANOVA backs this up: MCP, RAG and multi-agent all had a significant effect, with no real interactions between them. The full statistics are in `results/analysis/`.
+## 🛠️ Tech Stack
 
-## The website
+**Backend**
+- Python 3.11 + FastAPI, served by uvicorn
+- Session login with hashed passwords
 
-I built a small website so the agent can be used and checked by a real person, not just run in a terminal.
+**Frontend**
+- Plain HTML, CSS and JavaScript (no framework, no build step)
 
-| Page | What you can do there |
-|---|---|
-| **Overview** | A quick summary of the project and the headline numbers |
-| **Document mapper** | Upload a hospital policy PDF and map each part of it to law articles |
-| **Ask the laws** | Ask a question and get an answer based only on the law text |
-| **Scenario lab** | Pick one of the 30 scenarios, flip the three switches, and see the answer, the tools used and where every article came from |
-| **Law search** | Search the 258 articles directly |
-| **Results** | The experiment results and the chart |
-| **Rules page** | A plain summary of what the GDPR and the AI Act expect |
-| **Audit log** | Every answer and every human decision, with who did it and when |
+**Language model**
+- `gpt-oss-120b` via the Groq API (temperature 0, JSON answers)
 
-A few things are built in on purpose, because compliance answers should never be trusted blindly:
+**Retrieval and tools**
+- ChromaDB with the all-MiniLM-L6-v2 embedding model (RAG)
+- MCP server with two read-only tools: `list_articles` and `get_article`
 
-- **Human review:** approve, edit or reject each answer. Editing or rejecting needs a reason.
-- **Check the source:** every article links to the official EUR-Lex text, so you can read it yourself.
-- **Source tags:** each article shows if it was actually read through MCP, found by RAG, or came from memory.
-- **Audit log:** nothing happens without a record.
-- **Limited power:** the tools can only read, never change anything, and the agent gets at most six tool rounds.
-- **Login:** accounts with hashed passwords, and a sign-up code on the live site.
+**Statistics**
+- pandas + statsmodels (three-way ANOVA, partial eta squared), matplotlib
 
-## How it is built
+**DevOps**
+- Docker image built by GitHub Actions and stored in GitHub Packages
+- Hosted on Azure Container Apps (Germany West Central)
 
-- **Backend:** Python 3.11 with FastAPI, run by uvicorn (`server.py`)
-- **Frontend:** plain HTML, CSS and JavaScript, no framework and no build step (`web/`)
-- **Model:** `gpt-oss-120b` through the Groq API, temperature 0, JSON answers
-- **RAG:** ChromaDB with the all-MiniLM-L6-v2 embedding model, top 5 articles
-- **MCP:** a small MCP server with two read-only tools, `list_articles` and `get_article`
-- **Statistics:** pandas and statsmodels (three-way ANOVA, partial eta squared)
-- **Hosting:** Docker image built by GitHub Actions, running on Azure Container Apps
+**Data**
+- Official GDPR, NIS2 and AI Act PDFs from EUR-Lex
+- 30 made-up hospital scenarios with a written answer key
 
-I chose Groq because it was fast and cheap enough for a student project. The whole experiment came to around 2.6 million tokens and cost about one US dollar. Running a model locally was not an option on my laptop (not enough storage), and the bigger paid models would have cost many times more.
+---
 
-## Folder structure
+## 📁 Project Structure
 
 ```
 thesis-agent/
-├── server.py                  the website backend (login, all the /api/... routes)
-├── reset_password.py          reset a forgotten password from the terminal
-├── requirements.txt           exact package versions used in the experiment
-├── Dockerfile                 how the app is packaged for the cloud
-├── startup.sh                 builds the law database if needed, then starts the site
-├── .env.example               the settings you need (copy to .env)
-├── CODE_GUIDE.md              a plain walk-through of the code
+├── server.py                    # Website backend: login and all /api routes
+├── reset_password.py            # Reset a forgotten password from the terminal
+├── requirements.txt             # Exact package versions used in the experiment
+├── Dockerfile                   # Packages the app for the cloud
+├── startup.sh                   # Builds the law database if missing, then starts the site
+├── .env.example                 # Settings template (copy to .env)
+├── CODE_GUIDE.md                # Plain walk-through of the code
 │
-├── agents/                    the brain of the project
-│   ├── ai.py                  talks to Groq, retries if it fails, counts tokens
-│   ├── prompts.py             every instruction sent to the model, in one place
-│   ├── pipeline.py            the three switches: RAG, MCP and multi-agent
-│   ├── rag.py                 finds the 5 closest law articles in ChromaDB
-│   ├── mcp_agent.py           connects to the MCP server and runs the tool loop
-│   ├── laws.py                reads the law PDFs and finds one article and its page
-│   ├── scoring.py             recall, precision and F1 against the answer key
-│   ├── evidence.py            shows what each tool returned and where each article came from
-│   ├── doc_mapper.py          splits an uploaded PDF and maps each part
-│   ├── law_chat.py            answers questions using only the law text
-│   └── audit.py               writes every action to the audit log
+├── agents/                      # The core of the project
+│   ├── ai.py                    # Talks to Groq, retries on failure, counts tokens
+│   ├── prompts.py               # Every instruction sent to the model
+│   ├── pipeline.py              # The three switches: RAG, MCP, multi-agent
+│   ├── rag.py                   # Finds the 5 closest law articles
+│   ├── mcp_agent.py             # Connects to the MCP server and runs the tool loop
+│   ├── laws.py                  # Reads the law PDFs, finds an article and its page
+│   ├── scoring.py               # Recall, precision and F1
+│   ├── evidence.py              # What each tool returned, where each article came from
+│   ├── doc_mapper.py            # Splits an uploaded PDF and maps each part
+│   ├── law_chat.py              # Answers questions from the law text only
+│   └── audit.py                 # Writes every action to the audit log
 │
 ├── mcp_servers/
-│   └── compliance_tools.py    the MCP server with list_articles and get_article
+│   └── compliance_tools.py      # MCP server: list_articles, get_article
 │
 ├── rag/
-│   ├── build_index.py         run once: loads all 258 articles into ChromaDB
-│   └── law_articles.json      a cache of the articles taken from the PDFs
+│   ├── build_index.py           # Loads all 258 articles into ChromaDB
+│   └── law_articles.json        # Cache of articles taken from the PDFs
 │
 ├── experiments/
-│   ├── run_full.py            the full experiment: 8 setups × 30 scenarios
-│   └── analyse.py             the ANOVA, the summary table and the chart
+│   ├── run_full.py              # Full experiment: 8 setups x 30 scenarios
+│   └── analyse.py               # ANOVA, summary table and chart
 │
 ├── data/
 │   ├── benchmark/
-│   │   ├── tasks.json         the 30 scenarios with their answer key
-│   │   └── ANSWER_KEY_RULE.md the six rules I used to write the answer key
-│   ├── laws/                  official GDPR, NIS2 and AI Act PDFs from EUR-Lex
-│   └── samples/               three made-up hospital policies to try the mapper
+│   │   ├── tasks.json           # 30 scenarios with the answer key
+│   │   └── ANSWER_KEY_RULE.md   # The six rules used to write the answer key
+│   ├── laws/                    # GDPR, NIS2 and AI Act PDFs (EUR-Lex)
+│   └── samples/                 # 3 made-up hospital policies for the mapper
 │
 ├── results/
-│   ├── full/                  the raw answers, one file per setup
-│   ├── analysis/              ANOVA table, summary, report and chart
-│   └── archive/               early pilot runs, kept for the record
+│   ├── full/                    # Raw answers, one file per setup
+│   ├── analysis/                # ANOVA table, summary, report, chart
+│   └── archive/                 # Early pilot runs
 │
 ├── web/
-│   ├── index.html             page layout and login screen
-│   ├── style.css              the dark theme
-│   └── app.js                 all the pages and buttons
+│   ├── index.html               # Page layout and login screen
+│   ├── style.css                # Dark theme
+│   └── app.js                   # All pages and buttons
 │
 └── .github/workflows/
-    └── docker.yml             builds the Docker image on every push
+    └── docker.yml               # Builds the Docker image on every push
 ```
 
-## Run it on your own computer
+---
 
-You need Python 3.11 or newer and a Groq API key.
+## ⚙️ Local Setup
 
-```
+### Prerequisites
+- Python 3.11 or newer
+- A Groq API key
+
+### 1. Clone the repo
+```bash
 git clone https://github.com/pramodhraj05-lab/thesis-agent.git
 cd thesis-agent
+```
+
+### 2. Install
+```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env          # put your Groq key in here
-python rag/build_index.py     # builds the law database, only needed once
+```
+
+### 3. Add your settings
+```bash
+cp .env.example .env
+# Put your Groq key in .env
+```
+
+### 4. Build the law database (once)
+```bash
+python rag/build_index.py
+```
+
+### 5. Start the app
+```bash
 uvicorn server:app --reload
 ```
+Open **http://127.0.0.1:8000** and create an account. No sign-up code is needed locally.
 
-Then open **http://127.0.0.1:8000** and create an account. On your own computer no sign-up code is needed.
+### Environment Variables
 
-Forgot your password? Run `python reset_password.py yourname` and pick a new one.
-
-## Run the experiment again
-
+```env
+GROQ_API_KEY=your_groq_key
+SESSION_SECRET=any_long_random_text
+SIGNUP_CODE=optional_code_for_new_accounts
 ```
+
+### Forgot your password?
+```bash
+python reset_password.py yourname
+```
+
+---
+
+## 🧪 Running the Experiment
+
+```bash
 python experiments/run_full.py     # all 8 setups on all 30 scenarios
 python experiments/analyse.py      # statistics and chart into results/analysis/
 ```
 
-The answers from my own run are already saved in `results/full/`, so you can look at the analysis without spending any API credit.
+My own run is already saved in `results/full/`, so you can look at the analysis without spending any API credit.
 
-## Settings
+---
 
-| Name | What it is for |
-|---|---|
-| `GROQ_API_KEY` | your Groq key (required) |
-| `SESSION_SECRET` | any long random text, keeps logins safe |
-| `SIGNUP_CODE` | optional; if set, people need this code to create an account |
+## 🔒 Security
 
-Keys and passwords never go into the code. They live in `.env` and `users.toml`, and both are ignored by git.
+- Passwords stored as hashes, never in plain text
+- Keys and passwords live in `.env` and `users.toml`, both ignored by git
+- Sign-up code on the live site so only invited people can create accounts
+- MCP tools are read-only, with at most six tool rounds per answer
+- Every answer and decision is saved in the audit log
+- Only public law text and made-up scenarios; no real patient or company data
 
-## A few honest limits
+---
 
-- 30 scenarios is a good start but still small, and I wrote the answer key myself.
-- Each setup was run once, with one model.
-- All scenarios and sample policies are made up. No real patient or company data was used anywhere.
-- The agent is a helper that drafts. It is not a replacement for a compliance expert, and the website is built around that idea.
+## 📦 CI/CD Pipeline
 
-## Thanks
+GitHub Actions workflow (`.github/workflows/docker.yml`):
+- Triggers on every push to `main`
+- Builds the Docker image, including the law database
+- Pushes it to GitHub Packages (`ghcr.io/pramodhraj05-lab/thesis-agent`)
+- Azure Container Apps runs the latest image
 
-Thanks to my supervisor, Pete Cassidy, for his guidance and feedback all the way through this project.
+---
+
+## ⚠️ Limits
+
+- 30 scenarios is a good start but still small, and I wrote the answer key myself
+- Each setup was run once, with one model
+- The agent drafts answers. It does not replace a compliance expert, and the website is built around that idea
+
+---
+
+## 🙏 Thanks
+
+Thanks to my supervisor, Pete Cassidy, for his guidance and feedback throughout this project.
