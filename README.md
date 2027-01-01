@@ -1,13 +1,3 @@
----
-title: Compliance Agent
-emoji: 🛡️
-colorFrom: blue
-colorTo: indigo
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Compliance Agent
 
 MSc Applied Research Project, Dublin Business School (Pramodh Selvaraj, 20092022).
