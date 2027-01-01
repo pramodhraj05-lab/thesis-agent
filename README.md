@@ -238,7 +238,7 @@ GitHub Actions workflow (`.github/workflows/docker.yml`):
 - Triggers on every push to `main`
 - Builds the Docker image, including the law database
 - Pushes it to GitHub Packages (`ghcr.io/pramodhraj05-lab/thesis-agent`)
-- Azure Container Apps runs the latest image
+- Azure Container Apps runs the image; restarting the revision picks up a new build
 
 ---
 
