@@ -12,10 +12,6 @@ An agent that reads a hospital security scenario, works out the security require
 | Service | URL |
 |--------|-----|
 | Web app | https://compliance-agent.ashyisland-23e49e44.germanywestcentral.azurecontainerapps.io/ |
-| Source code | https://github.com/pramodhraj05-lab/thesis-agent |
-
-**Sign up:** click *Create an account*. A sign-up code is needed on the live site, just ask me for it.
-The app goes to sleep when nobody is using it, so the first load can take a minute.
 
 ---
 
@@ -202,12 +198,6 @@ GROQ_API_KEY=your_groq_key
 SESSION_SECRET=any_long_random_text
 SIGNUP_CODE=optional_code_for_new_accounts
 ```
-
-### Forgot your password?
-```bash
-python reset_password.py yourname
-```
-
 ---
 
 ## 🧪 Running the Experiment
@@ -238,18 +228,10 @@ GitHub Actions workflow (`.github/workflows/docker.yml`):
 - Triggers on every push to `main`
 - Builds the Docker image, including the law database
 - Pushes it to GitHub Packages (`ghcr.io/pramodhraj05-lab/thesis-agent`)
-- Azure Container Apps runs the image; restarting the revision picks up a new build
+- Azure Container Apps runs the image; restarting the revision picks up a new built
 
 ---
 
-## ⚠️ Limits
-
-- 30 scenarios is a good start but still small, and I wrote the answer key myself
-- Each setup was run once, with one model
-- The agent drafts answers. It does not replace a compliance expert, and the website is built around that idea
-
----
-
-## 🙏 Thanks
+## Thanks
 
 Thanks to my supervisor, Pete Cassidy, for his guidance and feedback throughout this project.
