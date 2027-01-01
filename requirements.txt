@@ -1,16 +1,18 @@
-# AI and agents
-openai
-mcp
-chromadb
-python-dotenv
-pydantic
-pypdf
-# website
-fastapi
-uvicorn
-python-multipart
-itsdangerous
-# statistics
-pandas
-statsmodels
-matplotlib
+openai==3.60.0
+mcp==2.3.0
+chromadb==1.5.9
+tokenizers==0.23.3
+onnxruntime==1.31.1
+numpy==2.4.6
+python-dotenv==1.2.4
+pydantic==2.14.3
+pypdf==6.21.4
+fastapi==0.162.0
+starlette==1.10.0
+uvicorn==0.54.0
+python-multipart==0.0.33
+itsdangerous==2.2.0
+httpx==0.28.1
+pandas==3.1.1
+statsmodels==0.15.0
+matplotlib==3.11.2
