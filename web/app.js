@@ -81,7 +81,7 @@ $("#register-form").addEventListener("submit", async (e) => {
   if ($("#rp").value !== $("#rp2").value) { $("#register-err").textContent = "The two passwords do not match"; return; }
   const btn = e.submitter; busyBtn(btn, true, "Creating...");
   try {
-    await api("/api/register", { json: { username: $("#ru").value, password: $("#rp").value } });
+    await api("/api/register", { json: { username: $("#ru").value, password: $("#rp").value, code: $("#rc").value } });
     $("#rp").value = ""; $("#rp2").value = ""; $("#register-err").textContent = ""; showForm("login"); await start();
   } catch (err) { $("#register-err").textContent = err.message; }
   busyBtn(btn, false);

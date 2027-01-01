@@ -80,8 +80,17 @@ def login(body: Login, request: Request):
     return {"user": name}
 
 
+class Register(BaseModel):
+    username: str
+    password: str
+    code: str = ""
+
+
 @app.post("/api/register")
-def register(body: Login, request: Request):
+def register(body: Register, request: Request):
+    code = os.environ.get("SIGNUP_CODE", "")
+    if code and not hmac.compare_digest(body.code.strip(), code):
+        raise HTTPException(403, "Wrong sign-up code")
     name = body.username.strip().lower()
     if not re.fullmatch(r"[a-z0-9_]{3,30}", name):
         raise HTTPException(400, "Username must be 3 to 30 letters, numbers or _")
